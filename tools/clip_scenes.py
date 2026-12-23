@@ -259,7 +259,10 @@ def _(c):
     c.tap(c.part('tap:1'), 600, after=500)
     c.tap(c.el(row('Material')), 600, after=500)
     c.tap(c.el("CLIP.text('#pick-menu .mi, #pick-menu button, [role=\"option\"], .mi', 'Honey')"), 600, after=500)
-    c.tap('#btn-run', 600, after=3800)
+    c.tap('#btn-run', 600, after=2200)
+    h = c.page.evaluate("() => { const t = CLIP.part('tap:1'); return CLIP.world(...spot(t, -0.5, -tapHalf(t) - 0.35)); }")
+    c.tap(h, 600, after=1500)                               # closed …
+    c.tap(h, 150, after=1500)                               # … and open again
 
 
 # ---- Shapes -----------------------------------------------------------------------------------------
