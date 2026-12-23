@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>機能 – Physics Lab</title>
+<meta name="description" content="タッチ、ペン、マウスで使える、ブラウザーでそのまま動く無料の物理サンドボックス。棒、車輪、歯車、ばねをつないで実行し、動いている最中に引っ張ってみましょう。水や砂を注ぎ、速度、力、エネルギーをグラフで見られます。 すべてのツールとコツを、トピックごとに。各トピックに画像付きの手順ガイドがあります。">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Physics-Lab-site/ja/features/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Physics-Lab-site/ar/features/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Physics-Lab-site/zh/features/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Physics-Lab-site/features/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Physics-Lab-site/fr/features/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Physics-Lab-site/de/features/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Physics-Lab-site/hi/features/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Physics-Lab-site/hu/features/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Physics-Lab-site/it/features/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Physics-Lab-site/ja/features/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Physics-Lab-site/pt/features/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Physics-Lab-site/ru/features/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Physics-Lab-site/es/features/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Physics-Lab-site/tr/features/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Physics-Lab-site/uk/features/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Physics-Lab-site/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Physics Lab">
+<meta property="og:title" content="機能 – Physics Lab">
+<meta property="og:description" content="タッチ、ペン、マウスで使える、ブラウザーでそのまま動く無料の物理サンドボックス。棒、車輪、歯車、ばねをつないで実行し、動いている最中に引っ張ってみましょう。水や砂を注ぎ、速度、力、エネルギーをグラフで見られます。 すべてのツールとコツを、トピックごとに。各トピックに画像付きの手順ガイドがあります。">
+<meta property="og:url" content="https://citromoseper.github.io/Physics-Lab-site/ja/features/">
+<meta property="og:image" content="https://citromoseper.github.io/Physics-Lab-site/img/og.png">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://citromoseper.github.io/Physics-Lab-site/ja/"}, {"@type": "ListItem", "position": 2, "name": "機能", "item": "https://citromoseper.github.io/Physics-Lab-site/ja/features/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../ja/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Physics Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../ja/features/" aria-current="page">機能</a>
+      <a class="opt" href="../../ja/tutorials/">使い方</a>
+      <a class="opt" href="../../ja/support/">応援する</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Physics-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="言語">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">日本語</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/features/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/features/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../features/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/features/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/features/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/features/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/features/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/features/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/features/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/features/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/features/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/features/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/features/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/features/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="ダークモード" title="ダークモード">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Physics-Lab/">アプリを開く</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 class="display">できることのすべて</h1>
+        <p>すべてのツールとコツを、トピックごとに。各トピックに画像付きの手順ガイドがあります。</p>
+      </div>
+      <div class="cards"><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M14 6h20M24 6l11 24" stroke-width="3.5"/><circle cx="36" cy="33" r="6" fill="#ff9500" fill-opacity="0.25" stroke="#ff9500" stroke-width="3.5"/><path d="M8 33q14 12 20 8" stroke="#1a6bff" stroke-width="3" stroke-dasharray="2 6"/></svg><h2 class="display">本物のシミュレーション</h2><p>ジョイントは正確で、たわみません。だから振り子は周期もエネルギーも保ちます。接触には摩擦と跳ね返りがあり、ロープは滑車を通り、モーターは止まることもあります。結果は公式と照らし合わせています。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ink" cx="17" cy="28" r="10" stroke-width="3.5"/><path class="ink" d="M17 14v4M17 38v4M3 28h4M27 28h4M7 18l3 3M24 35l3 3M7 38l3-3" stroke-width="3.5"/><circle cx="17" cy="28" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="36" cy="14" r="6" stroke="#34c759" stroke-width="3.5"/><path d="M36 4v3M36 21v3M26 14h3M43 14h3" stroke="#34c759" stroke-width="3.5"/></svg><h2 class="display">必要な部品がすべて</h2><p>棒、車輪、歯車、ベルト、ばね、ダンパー、ロープ、モーター、アクチュエーター、レール、ピボット。出会ったところでつながり、余分な手順はありません。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25q4-4 8 0t8 0 8 0 8 0v15H8z" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><path class="ink" d="M5 12v31h38V12" stroke-width="3.5"/><rect x="19" y="12" width="11" height="11" rx="2" fill="#ffcc00" fill-opacity="0.35" stroke="#ff9500" stroke-width="3" transform="rotate(8 24 18)"/></svg><h2 class="display">水、砂、ゼリー</h2><p>水、油、はちみつ、砂、砂利、ゼリーを、実行中でも手で注げます。物は浮いたり沈んだりし、水は車輪を回し、砂は山になります。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30C4 18 16 8 24 13s14-2 16 8-6 9-9 15-16 6-21-6z" fill="#af52de" fill-opacity="0.18" stroke="#af52de" stroke-width="3.5"/><path class="ink" d="M29 35l12-12 4 4-12 12-6 2z" stroke-width="3"/></svg><h2 class="display">手描きの形</h2><p>好きな輪郭を描けば、落ちて転がって浮かぶ固体になります。固定すれば、坂やじょうご、水槽にもなります。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20q17 26 34 0z" fill="#ff3b30" fill-opacity="0.18" stroke="#ff3b30" stroke-width="3"/><path class="ink" d="M5 20h38M7 20l-4 8h8zM41 20l-4 8h8z" stroke-width="3.5"/><path d="M24 4v10M20 10l4 5 4-5" stroke="#1a6bff" stroke-width="3"/></svg><h2 class="display">荷重解析</h2><p>静止したはり、骨組み、トラスについて、各棒のせん断力、曲げモーメント、軸力、たわみと、各支点が支える力を求めます。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M8 6v34h34" stroke-width="3.5"/><path d="M11 26c4-14 8-14 12 0s8 12 12 0l4-10" stroke="#1a6bff" stroke-width="3.5"/><path d="M11 16c8 0 12 14 28 15" stroke="#ff9500" stroke-width="3"/></svg><h2 class="display">何でもグラフに</h2><p>位置、速度、力、トルク、仕事率、エネルギーを実行中にグラフへ。表として保存もできます。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 8v24M4 20h5l2-6 4 12 4-12 4 12 2-6h5" stroke-width="3.5"/><path d="M30 18l12 12-6 1-3 6z" fill="#34c759" fill-opacity="0.25" stroke="#34c759" stroke-width="3"/></svg><h2 class="display">動いている最中に引っ張る</h2><p>どの部品でもつかんで引っ張れます。時間を遅くしたり、一歩ずつ進めたり、シーン全体を月へ移したりできます。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M10 36L38 30" stroke-width="7"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/></svg><h2 class="display">ライブで一緒に組み立て</h2><p>リンクを共有すると、ほかの人もリアルタイムで一緒にシーンを組み立てられます。レーザーポインターは一人ずつ違う色。スマートフォンは QR コードで参加できます。</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 33l6-11 11 11" stroke="#1a6bff" stroke-width="3"/><circle cx="18" cy="22" r="2.5" fill="#1a6bff" stroke="#1a6bff"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/></svg><h2 class="display">もう一度開ける書き出し</h2><p>PNG、SVG、PDF など。画面どおりにも、印刷用の白黒にもできます。書き出したファイルはシーンを中に持ち、また開いて編集できます。</p></article></div>
+      <div class="topics"><section class="topic" id="tutStart">
+          <h2 class="display">はじめに</h2>
+          <ul><li><b>サンプルを開く</b><span>メニュー →「サンプル…」に、歩く脚から水車まで 34 のシーンがあります。タップすると開きます。</span></li><li><b>部品を置く</b><span>ドックにはすべての部品が種類ごとに並んでいます。棒は端から端まで描きます。車輪やブロックはボードをタップして置きます。</span></li><li><b>つなぐ</b><span>部品は出会ったところでつながります。固定ピボットは一点をボードに留め、ジョイントはいつでもドラッグできます。</span></li><li><b>動かす</b><span>再生ボタンでシミュレーションを開始・一時停止します。隣にはステップ実行、リセット、速度があります。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutStart">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutBuild">
+          <h2 class="display">組み立て</h2>
+          <ul><li><b>ジョイントをドラッグ</b><span>そこで出会うものはすべてついてきます。Alt を押しながらなら、一つの部品だけを外せます。</span></li><li><b>値を変える</b><span>部品を選ぶと、質量、大きさ、色などがパネルに出ます。部品をダブルタップすると、その場で編集できます。</span></li><li><b>まとめて回す</b><span>部品を枠で囲み、上のつまみでまとめて回します。Shift を押すか、画面に二本目の指を置くと、45° 刻みになります。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutBuild">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutGears">
+          <h2 class="display">歯車、モーター、ベルト</h2>
+          <ul><li><b>歯車は自然にかみ合う</b><span>歯車を別の歯車のそばにドラッグすると、歯がぴたりと合います。歯数を変えると速さが変わります。</span></li><li><b>モーターで動かす</b><span>車輪、歯車、棒にモーターを置きます。一定の速さで回る、行ったり来たりする、一定のトルクで押す、のどれにもできます。</span></li><li><b>ベルトをかける</b><span>車輪の中心から別の車輪の中心へベルトを描くと、一緒に回ります。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutGears">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutRun">
+          <h2 class="display">実行中に</h2>
+          <ul><li><b>引っ張る</b><span>ポインターでどの部品でもつかんで引きます。放すと、そこから動き続けます。</span></li><li><b>遅くする</b><span>速度スライダーでスローモーションに。一時停止して一歩ずつ進めることもできます。</span></li><li><b>力を見る</b><span>棒は引かれると青く、押されると赤くなります。「設定」の「速度の矢印」と「力の矢印」で、ほかも見えます。</span></li><li><b>月へ行く</b><span>何も選んでいないとき、パネルには世界の設定が出ます。月、火星、木星の重力を選ぶ、重力を切る、空気抵抗を加える、などができます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutRun">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutWater">
+          <h2 class="display">水、砂、ゼリー</h2>
+          <ul><li><b>水槽を満たす</b><span>材料を選び、最初にある場所を手描きか角ごとのクリックで描きます。それから実行します。</span></li><li><b>実行中に注ぐ</b><span>シーンが動いている間に材料を選び、ボードを長押しします。大きさはパネルで変えられ、「代わりに取り除く」もそこにあります。</span></li><li><b>蛇口を開ける</b><span>蛇口は向いている方へ注ぎ続けます。何を出すかは「材料」で選びます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutWater">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutShapes">
+          <h2 class="display">自分の形</h2>
+          <ul><li><b>手で描く</b><span>図形ツールで、輪郭を一筆で描きます。それが固体になります。</span></li><li><b>または角ごとに</b><span>角を順にクリックし、最後に最初の角をもう一度。「固定」をオンにすると、動かない坂や壁になります。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutShapes">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutGraph">
+          <h2 class="display">グラフ</h2>
+          <ul><li><b>値をグラフに載せる</b><span>部品を選び、現在の値の横にある波のボタンを押します。</span></li><li><b>読み取る</b><span>線ごとに帯を分け、グラフを止め、ポインターを合わせて値を読みます。</span></li><li><b>軌跡を描く</b><span>ペンは、置かれた点の軌跡を描きます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutGraph">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutLoads">
+          <h2 class="display">荷重解析</h2>
+          <ul><li><b>はりを計算する</b><span>再生ボタンの横の矢印で「荷重解析」に切り替えます。図は棒の上に描かれ、各支点には支える力が出ます。</span></li><li><b>荷重を動かす</b><span>おもりや力をはりに沿ってドラッグすると、図がすぐに変わります。</span></li><li><b>すべての図をまとめて</b><span>「図」で上下に並べて表示します。場所を指して値を読むことも、表として保存することもできます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutLoads">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutGroups">
+          <h2 class="display">グループとステッカー</h2>
+          <ul><li><b>部品をグループ化</b><span>部品の周りを枠で囲んで選択し、「グループ化」（G）を押すと、まとめて動くようになります。</span></li><li><b>ステッカーとして保存</b><span>バーの「ステッカーとして保存」で選択したものを保存し、どのシーンにも置けます。</span></li><li><b>ステッカーを置く</b><span>ドックのステッカーボタンで、自分のステッカーと内蔵のステッカーが開きます。一つタップしてからボードをタップします。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutGroups">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutSave">
+          <h2 class="display">保存と共有</h2>
+          <ul><li><b>シーンをギャラリーに保管</b><span>「ギャラリーに保存」で、シーンをプレビュー付きのフォルダーに保管します。場所は選んだフォルダーかブラウザーの中。クラウド同期で、どの端末でも同じになります。</span></li><li><b>書き出す</b><span>PNG、JPEG、WebP、BMP、SVG、PDF：シーン全体、ページ、表示範囲、選択部分。書き出したファイルはどれも、またシーンとして開けます。</span></li><li><b>リンクを共有</b><span>「共有リンク…」はシーンをリンクに入れてライブにします。開いた人はコピーを受け取り、あなたが開いている間は一緒に組み立てられます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutSave">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutLive">
+          <h2 class="display">ライブボード</h2>
+          <ul><li><b>レーザーで指す</b><span>レーザーポインターは光る軌跡を残します。ライブボードでは、あなたがどこを指しているか全員にあなたの色で見えます。</span></li><li><b>誰がいるか見る</b><span>シーンがライブになると、名前の横の「ライブ」バッジに参加者全員が出ます。自分の名前をタップするとニックネームを付けられます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutLive">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section><section class="topic" id="tutLook">
+          <h2 class="display">外観と言語</h2>
+          <ul><li><b>テーマとキャンバス</b><span>設定でライトかダーク、ボードの色、模様（無地、ドット、グリッド）を選べます。</span></li><li><b>言語</b><span>アプリは 14 言語に対応し、デバイスの設定に従います。設定でほかの言語も選べます。</span></li></ul>
+          <a class="more" href="../../ja/tutorials/#tutLook">やり方を見る <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section></div>
+      <a class="btn btn-primary cta-end" href="https://citromoseper.github.io/Physics-Lab/"><span>組み立てを始める</span> <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Physics-Lab/">アプリを開く</a>
+      <a href="../../ja/features/">機能</a>
+      <a href="../../ja/tutorials/">使い方</a>
+      <a href="../../ja/support/">応援する</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab">ソースコード</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab/blob/main/LICENSE">ライセンス</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab/blob/main/THIRD-PARTY-NOTICES.md">サードパーティーの表記</a>
+      <a href="../../ja/privacy/">プライバシー</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+      <a href="https://citromoseper.github.io/Circuit-Lab-site/">Circuit Lab</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

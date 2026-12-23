@@ -1,0 +1,284 @@
+{
+ "langs": [
+  [
+   "ar",
+   "العربية",
+   "Arabic"
+  ],
+  [
+   "zh",
+   "中文（普通话）",
+   "Chinese (Mandarin)"
+  ],
+  [
+   "en",
+   "English",
+   "English"
+  ],
+  [
+   "fr",
+   "Français",
+   "French"
+  ],
+  [
+   "de",
+   "Deutsch",
+   "German"
+  ],
+  [
+   "hi",
+   "हिन्दी",
+   "Hindi"
+  ],
+  [
+   "hu",
+   "Magyar",
+   "Hungarian"
+  ],
+  [
+   "it",
+   "Italiano",
+   "Italian"
+  ],
+  [
+   "ja",
+   "日本語",
+   "Japanese"
+  ],
+  [
+   "pt",
+   "Português",
+   "Portuguese"
+  ],
+  [
+   "ru",
+   "Русский",
+   "Russian"
+  ],
+  [
+   "es",
+   "Español",
+   "Spanish"
+  ],
+  [
+   "tr",
+   "Türkçe",
+   "Turkish"
+  ],
+  [
+   "uk",
+   "Українська",
+   "Ukrainian"
+  ]
+ ],
+ "tutorials": [
+  {
+   "key": "tutStart",
+   "steps": [
+    [
+     "st1",
+     "start-examples"
+    ],
+    [
+     "st2",
+     "start-parts"
+    ],
+    [
+     "st3",
+     "start-joint"
+    ],
+    [
+     "st4",
+     "start-run"
+    ]
+   ]
+  },
+  {
+   "key": "tutBuild",
+   "steps": [
+    [
+     "bu1",
+     "bu-joint"
+    ],
+    [
+     "bu2",
+     "bu-values"
+    ],
+    [
+     "bu3",
+     "bu-turn"
+    ]
+   ]
+  },
+  {
+   "key": "tutGears",
+   "steps": [
+    [
+     "ge1",
+     "ge-mesh"
+    ],
+    [
+     "ge2",
+     "ge-motor"
+    ],
+    [
+     "ge3",
+     "ge-belt"
+    ]
+   ]
+  },
+  {
+   "key": "tutRun",
+   "steps": [
+    [
+     "ru1",
+     "ru-pull"
+    ],
+    [
+     "ru2",
+     "ru-speed"
+    ],
+    [
+     "ru3",
+     "ru-arrows"
+    ],
+    [
+     "ru4",
+     "ru-world"
+    ]
+   ]
+  },
+  {
+   "key": "tutWater",
+   "steps": [
+    [
+     "wa1",
+     "wa-draw"
+    ],
+    [
+     "wa2",
+     "wa-pour"
+    ],
+    [
+     "wa3",
+     "wa-tap"
+    ]
+   ]
+  },
+  {
+   "key": "tutShapes",
+   "steps": [
+    [
+     "sh1",
+     "sh-draw"
+    ],
+    [
+     "sh2",
+     "sh-corners"
+    ]
+   ]
+  },
+  {
+   "key": "tutGraph",
+   "steps": [
+    [
+     "gp1",
+     "gp-open"
+    ],
+    [
+     "gp2",
+     "gp-bands"
+    ],
+    [
+     "gp3",
+     "gp-pen"
+    ]
+   ]
+  },
+  {
+   "key": "tutLoads",
+   "steps": [
+    [
+     "lo1",
+     "lo-mode"
+    ],
+    [
+     "lo2",
+     "lo-move"
+    ],
+    [
+     "lo3",
+     "lo-sheet"
+    ]
+   ]
+  },
+  {
+   "key": "tutGroups",
+   "steps": [
+    [
+     "gr1",
+     "gr-group"
+    ],
+    [
+     "gr2",
+     "gr-sticker"
+    ],
+    [
+     "gr3",
+     "gr-place"
+    ]
+   ]
+  },
+  {
+   "key": "tutSave",
+   "steps": [
+    [
+     "sa1",
+     "sv-menu"
+    ],
+    [
+     "sa2",
+     "sv-export"
+    ],
+    [
+     "sa3",
+     "sv-share"
+    ]
+   ]
+  },
+  {
+   "key": "tutLive",
+   "steps": [
+    [
+     "li1",
+     "li-laser"
+    ],
+    [
+     "li2",
+     "li-people"
+    ]
+   ]
+  },
+  {
+   "key": "tutLook",
+   "steps": [
+    [
+     "lk1",
+     "lk-theme"
+    ],
+    [
+     "lk3",
+     "lk-lang"
+    ]
+   ]
+  }
+ ],
+ "teasers": [
+  "tutStart",
+  "tutGears",
+  "tutRun",
+  "tutWater",
+  "tutShapes",
+  "tutLoads"
+ ]
+}

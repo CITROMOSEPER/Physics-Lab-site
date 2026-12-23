@@ -1,0 +1,413 @@
+"""The clips (imported by clips.py): the home page's, and each tutorial step done in the real app with a visible cursor.
+A clip is a setup (JavaScript run in the app first, with the helpers of clips.js as H, not recorded) and the actions
+(recorded), using clips.Clip as c.
+
+Coordinates are those of a 1024 × 640 window; c.at(x, y) is a place on the board in grid steps (10 cm). Parts are found by
+name (B1), by the id a scene gave them, or as type:n ('bar:2', the second bar)."""
+
+CLIPS = {}
+
+
+def clip(name, setup='', quality=None, fps=None, start=None):
+    def add(fn):
+        fn.setup, fn.quality, fn.fps, fn.start = setup, quality, fps, start
+        CLIPS[name] = fn
+        return fn
+    return add
+
+
+PART = '#parts .part[data-type="{}"]'                          # a part's button in the dock
+BLANK = "await H.custom('Untitled', []);\n"
+FLOOR = "H.line('ground', -9, 5, 9, 5, { mu: 0.6 })"
+
+
+def view(x0, y0, x1, y1):
+    """The board shown from here to there, before the clip begins."""
+    return f'await H.fly([{x0}, {y0}, {x1}, {y1}], 0);\n'
+
+
+def row(label):
+    return f'CLIP.row({label!r})'
+
+
+# ---- The home page ----------------------------------------------------------------------------------
+# Walking legs, and a tank with things that float. The camera starts on the legs, draws back, somebody pours water and sand
+# into the tank and throws a block about, and it flies back in, so the end meets the beginning.
+LEGS = "[-9.6, -4.4, 9.6, 8.4]"
+ALL = "[-10, -6.4, 22.6, 9.4]"
+SHOW = """
+await H.custom('Watch it move', [
+  ...H.scaled(H.of('Walking legs'), 0.6),
+  H.tank(11.2, 0, 10, 7.6),
+  H.part('block', 13, 6.6, { w: 0.24, h: 0.2, m: 0.2, color: 'Orange', mu: 0.3 }), H.part('wheel', 15.4, 6.6, { r: 0.1, m: 0.12, color: 'Purple' }),
+  H.poly('shape', [[16.8, 6.1], [18, 6.1], [18, 5.2], [19, 5.2], [19, 6.1], [20.6, 6.1], [20, 7.3], [17.4, 7.3]], { m: 0.16, color: 'Red', mu: 0.3 }),
+], { panel: false, graph: false, run: true, settings: { grain: 0.036 } });
+H.dock('water');
+"""
+
+
+@clip('hero', quality=48, fps=12, start=(790, 37), setup=SHOW + "await H.fly(" + LEGS + ", 0);\nH.quiet();\n")
+def _(c):
+    c.js('CLIP.hide()')
+    c.wait(1500)
+    c.js("await H.fly(" + ALL + ", 2200)")
+    c.tap(PART.format('water'), 500, after=200)
+    a, b = c.at(12.6, -1.6), c.at(19.6, -1.6)
+    c.move(a, 450); c.page.mouse.down()
+    for q in (b, a, b, a):
+        c._glide(*q, 1000)
+    c.page.mouse.up()
+    c.tap(PART.format('sand'), 500, after=200)
+    c.move(c.at(19.4, -1.6), 400); c.page.mouse.down(); c.wait(900); c.page.mouse.up()
+    c.key('Escape')
+    c.move(c.part('block:1'), 500); c.page.mouse.down(); c.wait(100)
+    c._glide(*c.at(15.5, -4.5), 700); c.wait(100); c.page.mouse.up()
+    c.wait(900)
+    c.js("CLIP.hide(); H.A().editor.sel = new Set(); H.A().selectionChanged(); H.quiet()"); c.page.mouse.move(790, 37); c.js('CLIP.hide()')
+    c.js("await H.fly(" + LEGS + ", 2200)")
+    c.wait(300)
+
+
+# ---- Getting started --------------------------------------------------------------------------------
+@clip('start-examples', "await H.example('Pendulum');\n")
+def _(c):
+    c.menu('examples')
+    c.wait(500)
+    c.tap(c.el("CLIP.text('#ex-grid .g-name', 'Crank and piston').previousElementSibling"), 700, after=1000)
+    c.tap('#btn-run', 600, after=2600)
+
+
+@clip('start-parts', BLANK + view(-9, -6, 9, 6))
+def _(c):
+    c.tap(PART.format('bar'), 600)
+    c.drag(c.at(-4, 1), c.at(-2, -3), 800, after=300)
+    c.drag(c.at(-2, -3), c.at(4, -1), 800, after=300)
+    c.key('Escape'); c.wait(200)
+    c.tap(PART.format('wheel'), 600)
+    c.tap(c.at(4, -1), 600, after=300)
+    c.key('Escape'); c.wait(1000)
+
+
+@clip('start-joint', "await H.custom('Pendulum', [H.line('bar', 0, -4, 5, -2.5), H.line('bar', 5, -2.5, 9, 0, { color: 'Orange' }), H.part('wheel', 9, 0, { r: 0.08, m: 1 })]);\n" + view(-9, -7, 12, 8))
+def _(c):
+    c.tap(PART.format('anchor'), 700)
+    c.tap(c.at(0, -4), 700, after=400)
+    c.key('Escape'); c.wait(300)
+    c.drag(c.at(5, -2.5), c.at(4, -5), 1000, after=500)
+    c.tap('#btn-run', 700, after=2600)
+
+
+@clip('start-run', "await H.example('Tower and wrecking ball');\n")
+def _(c):
+    c.tap('#btn-run', 700, after=2800)
+    c.tap('#btn-run', 500, after=500)
+    c.tap('#btn-reset', 500, after=900)
+
+
+# ---- Building ---------------------------------------------------------------------------------------
+@clip('bu-joint', "await H.example('Four-bar linkage');\nH.A().setRunning(false);\n")
+def _(c):
+    b = c.page.evaluate("() => { const c = CLIP.part('bar:2'), P = pointsOf(c); return P[1]; }")
+    c.drag(c.at(*b), c.at(b[0] + 1.5, b[1] + 1.5), 1100, after=700)
+    c.tap('#btn-run', 600, after=3200)
+
+
+@clip('bu-values', "await H.custom('Two blocks', [" + FLOOR + ", H.part('block', -4, 4, { w: 0.2, h: 0.2, m: 1, color: 'Blue' }), H.part('block', 3, 4, { w: 0.2, h: 0.2, m: 1, color: 'Orange' })]);\n")
+def _(c):
+    c.tap(c.part('block:2'), 600, after=600)
+    c.tap(c.el(row('Mass')), 600, after=200)
+    c.key('Control+A'); c.type('5'); c.key('Enter'); c.wait(500)
+    c.tap(c.el(row('Width')), 500, after=200)
+    c.key('Control+A'); c.type('0.4'); c.key('Enter'); c.wait(700)
+    c.tap(c.el(row('Color')), 500, after=700)
+    c.key('Escape'); c.wait(900)
+
+
+@clip('bu-turn', "await H.custom('Turn', [H.part('anchor', -3, 0), H.line('bar', -3, 0, 3, 0), H.part('block', 3, 0, { w: 0.3, h: 0.2, color: 'Orange' }), H.line('bar', -3, 0, 0, -3, { color: 'Green' }), H.line('bar', 0, -3, 3, 0, { color: 'Green' })], { panel: false });\n" + view(-9, -7, 9, 7))
+def _(c):
+    c.drag(c.at(-5, -5), c.at(5.5, 2.5), 900, after=600)
+    k, m = c.page.evaluate("() => { const e = H.A().editor, k = e.knobOf(e.turnFrame()); return [CLIP.world(...k.knob), CLIP.world(...k.c)]; }")
+    r = m[1] - k[1]
+    c.move(k, 600); c.page.mouse.down(); c.wait(150)
+    arc(c, m, r, -90, -52, 900)
+    c.page.keyboard.down('Shift')
+    arc(c, m, r, -52, 0, 1100); arc(c, m, r, 0, 45, 1000)
+    c.page.mouse.up(); c.page.keyboard.up('Shift')
+    c.wait(1100)
+
+
+def arc(c, m, r, a0, a1, ms):
+    """Round m, at the distance r, from one angle to another."""
+    import math
+    for i in range(1, 13):
+        a = math.radians(a0 + (a1 - a0) * i / 12)
+        c._glide(m[0] + r * math.cos(a), m[1] + r * math.sin(a), ms / 12)
+
+
+# ---- Gears, motors and belts ------------------------------------------------------------------------
+@clip('ge-mesh', "await H.custom('Gears', [H.part('gear', -3, 0, { color: 'Orange' }), H.part('anchor', -3, 0)], { panel: false });\n" + view(-8, -5, 8, 5))
+def _(c):
+    c.tap(PART.format('gear'), 600)
+    c.move(c.at(5, -2.5), 500); c.wait(200)
+    c.tap(c.at(3, 0), 700, after=300)
+    c.key('Escape'); c.wait(300)
+    p = c.part('gear:2')
+    r = c.page.evaluate("() => [gearR(CLIP.part('gear:1')), gearR(CLIP.part('gear:2'))]")
+    c.drag(p, c.at(-3 + r[0] + r[1] + 0.15, 0.1), 1000, after=1200)
+
+
+@clip('ge-motor', "const g = [20, 32, 12]; let x = -4; const L = []; g.forEach((z, i) => { const r = z * 0.1; if (i) x += r + g[i - 1] * 0.1; L.push(H.part('gear', x, 0, { n: z, color: ['Orange', 'Teal', 'Purple'][i] }), ...(i ? [H.part('anchor', x, 0)] : [])); });\nawait H.custom('Gear train', L);\n")
+def _(c):
+    c.js("H.dock('motor')")
+    c.tap(PART.format('motor'), 600)
+    c.tap(c.part('gear:1'), 700, after=300)
+    c.key('Escape'); c.wait(200)
+    c.tap('#btn-run', 600, after=3000)
+
+
+@clip('ge-belt', "await H.custom('Belt', [H.part('wheel', -4, 0, { r: 0.12, color: 'Orange' }), H.part('motor', -4, 0, { rpm: 60 }), H.part('wheel', 4, 0, { r: 0.3, m: 2, color: 'Blue' }), H.part('anchor', 4, 0)], { panel: false });\n" + view(-8, -5, 9, 5) + "H.dock('belt');\n")
+def _(c):
+    c.tap(PART.format('belt'), 600)
+    c.drag(c.at(-4, 0), c.at(4, 0), 1000, after=400)
+    c.key('Escape'); c.wait(200)
+    c.tap('#btn-run', 600, after=3000)
+
+
+# ---- Running ----------------------------------------------------------------------------------------
+@clip('ru-pull', "await H.custom('Chain of levers', [...H.of('Chain of levers').filter((p) => p.type !== 'motor'), H.part('anchor', 0, 0)], { panel: false, run: true });\n")
+def _(c):
+    c.wait(300)
+    for k, dx in ((7, -110), (1, 110)):
+        p = c.part(f'wheel:{k}'); c.move(p, 600); c.page.mouse.down(); c.wait(120)
+        c._glide(p[0] + dx, p[1] - 30, 800); c.wait(250); c.page.mouse.up()
+        c.wait(2300)
+
+
+@clip('ru-speed', "await H.example('Double pendulum', { panel: false, graph: false });\nH.A().setRunning(true);\n")
+def _(c):
+    c.wait(900)
+    r = c.page.evaluate("() => { const r = H.$('#speed').getBoundingClientRect(); return [r.left, r.top + r.height / 2, r.width]; }")
+    c.drag((r[0] + r[2] * 0.66, r[1]), (r[0] + r[2] * 0.36, r[1]), 900, after=1600)
+    c.tap('#btn-run', 500, after=400)
+    for _ in range(4):
+        c.tap('#btn-step', 200, after=250)
+    c.wait(700)
+
+
+@clip('ru-arrows', "await H.example('Crank and piston', { panel: false, graph: false, run: true }); await H.sleep(500); H.A().openSettings(); await H.sleep(500); CLIP.row('Force arrows').scrollIntoView({ block: 'center' }); await H.sleep(300);\n")
+def _(c):
+    c.tap(c.el(row('Speed arrows')), 700, after=500)
+    c.tap(c.el(row('Force arrows')), 500, after=700)
+    c.key('Escape'); c.wait(3200)
+
+
+@clip('ru-world', "await H.custom('Gravity', [" + FLOOR + ", ...[-5, 0, 5].map((x, i) => H.part('wheel', x, -6 + i, { r: 0.09, m: 0.5, e: 0.8, color: ['Blue', 'Orange', 'Green'][i] }))]);\n")
+def _(c):
+    c.tap(c.el(row('Gravity')), 700, after=600)
+    c.tap(c.el("CLIP.text('#pick-menu .mi, #pick-menu button, [role=\"option\"], .mi', 'Moon')"), 600, after=500)
+    c.tap('#btn-run', 600, after=4200)
+
+
+# ---- Graphs -----------------------------------------------------------------------------------------
+@clip('gp-open', "await H.example('Mass on a spring', { graph: false });\nH.A().scope.traces.length = 0; ")
+def _(c):
+    c.tap(c.part('block:1'), 600, after=600)
+    c.tap(c.el("H.$('#insp .ro-graph')"), 700, after=600)
+    c.tap('#btn-run', 600, after=3200)
+
+
+@clip('gp-bands', "await H.example('Crank and piston');\nH.A().setRunning(true);\n")
+def _(c):
+    c.wait(900)
+    c.tap('#scope-split', 700, after=1600)
+    c.tap('#scope-freeze', 500, after=700)
+    r = c.page.evaluate("() => { const r = H.$('#scope-canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }")
+    c.hover([(r[0] + r[2] * 0.8, r[1] + r[3] * 0.4), (r[0] + r[2] * 0.4, r[1] + r[3] * 0.4), (r[0] + r[2] * 0.6, r[1] + r[3] * 0.4)], 1800)
+    c.wait(500)
+
+
+@clip('gp-pen', "await H.custom('Pen', H.of('Four-bar linkage').filter((p) => p.type !== 'pen'), { panel: false });\nH.dock('pen');\n")
+def _(c):
+    q = c.page.evaluate("() => pointsOf(CLIP.part('plate:1'))[2]")
+    c.tap(PART.format('pen'), 600)
+    c.tap(c.at(*q), 700, after=300)
+    c.key('Escape'); c.wait(200)
+    c.tap('#btn-run', 600, after=3400)
+
+
+# ---- Water, sand and jelly --------------------------------------------------------------------------
+@clip('wa-draw', "await H.custom('Tank', [H.tank(-7, -2, 14, 7), H.part('block', 3, -4, { w: 0.24, h: 0.24, m: 0.3, color: 'Orange' })], { panel: false });\nH.dock('water');\n")
+def _(c):
+    c.tap(PART.format('water'), 600, after=300)
+    c.draw([c.at(-6.6, -1.6), c.at(-1.5, -1.7), c.at(-1.3, 1), c.at(-1.6, 4.6), c.at(-6.5, 4.7), c.at(-6.7, 1.5), c.at(-6.6, -1.4)], 1900, after=300)
+    c.key('Escape'); c.wait(200)
+    c.tap('#btn-run', 600, after=3000)
+
+
+@clip('wa-pour', "await H.custom('Sandbox', [H.tank(-8, -3, 16, 8), H.part('block', -3, 4, { w: 0.24, h: 0.2, m: 0.25, color: 'Orange' }), H.part('block', 3, 4, { w: 0.2, h: 0.2, m: 0.2, color: 'Purple' })], { run: true });\nH.dock('sand');\n")
+def _(c):
+    c.tap(PART.format('water'), 500, after=250)
+    a, b = c.at(-6, -5), c.at(3, -5)
+    c.move(a, 450); c.page.mouse.down(); c._glide(*b, 1500); c._glide(*a, 1500); c.page.mouse.up()
+    c.tap(PART.format('sand'), 600, after=250)
+    c.move(c.at(5.5, -5), 450); c.page.mouse.down(); c.wait(1500); c.page.mouse.up()
+    c.key('Escape'); c.move((880, 160), 400); c.wait(1500)
+
+
+@clip('wa-tap', "await H.custom('Tap', [H.tank(-3, 0, 10, 5), H.part('tap', -4.2, -3, { v: 0.7, wide: 0.12 })]);\n")
+def _(c):
+    c.tap(c.part('tap:1'), 600, after=500)
+    c.tap(c.el(row('Material')), 600, after=500)
+    c.tap(c.el("CLIP.text('#pick-menu .mi, #pick-menu button, [role=\"option\"], .mi', 'Honey')"), 600, after=500)
+    c.tap('#btn-run', 600, after=3800)
+
+
+# ---- Shapes -----------------------------------------------------------------------------------------
+@clip('sh-draw', "await H.custom('Shapes', [" + FLOOR + "], { panel: false });\n" + view(-10, -8, 10, 7))
+def _(c):
+    import math
+    c.tap(PART.format('shape'), 600, after=300)
+    pts = []
+    for i in range(61):                                     # a rounded, wobbly stone
+        a = -math.pi / 2 + i / 60 * math.tau
+        r = 2.3 + 0.5 * math.sin(3 * a + 0.6)
+        pts.append(c.at(-3 + r * math.cos(a), -3 + r * 0.85 * math.sin(a)))
+    c.draw(pts, 1800, after=400)
+    c.key('Escape'); c.wait(200)
+    c.tap('#btn-run', 600, after=2600)
+
+
+@clip('sh-corners', "await H.custom('Marbles', [H.tank(-9, 1.6, 18, 4), ...[0, 1, 2].map((i) => H.part('wheel', -7 + i * 1.7, -7 + i * 0.3, { r: 0.07, m: 0.3, color: ['Blue', 'Orange', 'Green'][i] }))]);\n")
+def _(c):
+    c.tap(PART.format('shape'), 600, after=300)
+    P = [(-8, -4), (3, -0.5), (3, 0.3), (-8, -3)]
+    for q in P + [P[0]]:
+        c.tap(c.at(*q), 450, after=120)
+    c.key('Escape'); c.wait(300)
+    if not c.page.evaluate("() => H.A().editor.sel.size"):
+        c.tap(c.part('shape:2'), 500, after=400)
+    c.tap(c.el(row('Fixed')), 600, after=500)
+    c.tap('#btn-run', 600, after=2800)
+
+
+# ---- Load analysis ----------------------------------------------------------------------------------
+@clip('lo-mode', "await H.example('Plank on two supports', { panel: false });\nH.A().setMode('run'); H.A().editor.fit(false);\n")
+def _(c):
+    c.tap('#btn-mode', 700, after=600)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'Load analysis')"), 600, after=1000)
+    c.tap('#res-kinds [data-value]:nth-of-type(1)', 600, after=1000)
+    c.tap('#res-kinds [data-value]:nth-of-type(2)', 500, after=1000)
+    c.tap('#res-kinds [data-value]:nth-of-type(4)', 500, after=1300)
+
+
+@clip('lo-move', "await H.example('Plank on two supports', { panel: false });\n")
+def _(c):
+    p = c.part('block:1')
+    c.move(p, 600); c.page.mouse.down(); c.wait(120)
+    s = c.page.evaluate('() => H.A().editor.scale')
+    c._glide(p[0] + 3 * s, p[1], 1500); c.wait(300); c._glide(p[0] + s, p[1], 1200)
+    c.page.mouse.up(); c.wait(1000)
+
+
+@clip('lo-sheet', "await H.example('Plank on two supports', { panel: false });\n")
+def _(c):
+    c.tap('#res-table', 700, after=900)
+    r = c.page.evaluate("() => { const r = H.$('#ld-canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }")
+    y = r[1] + r[3] * 0.4
+    c.hover([(r[0] + r[2] * 0.15, y), (r[0] + r[2] * 0.9, y), (r[0] + r[2] * 0.5, y)], 3200)
+    c.wait(900)
+
+
+# ---- Groups and stickers ----------------------------------------------------------------------------
+CART = "[H.line('ground', -9, 5, 9, 5), H.part('block', -3, 3, { w: 0.5, h: 0.14, color: 'Blue' }, { id: 'cart' }), H.part('wheel', -4.6, 4.2, { r: 0.08, color: 'Orange' }), H.part('wheel', -1.4, 4.2, { r: 0.08, color: 'Orange' }), H.part('pin', -4.6, 3.5), H.part('pin', -1.4, 3.5)]"
+
+
+@clip('gr-group', "await H.custom('Cart', " + CART + ", { panel: false });\n")
+def _(c):
+    c.drag(c.at(-7, 1), c.at(0.5, 5.8), 900, after=500)
+    if c.page.evaluate("() => H.A().editor.sel.has(CLIP.part('ground:1').id)"):
+        c.page.evaluate("() => { const s = H.A().editor.sel; s.delete(CLIP.part('ground:1').id); H.A().selectionChanged(); }")
+    c.tap('#sel-group', 600, after=700)
+    p = c.part('cart')
+    c.drag(p, (p[0] + 190, p[1] - 90), 1000, after=1000)
+
+
+@clip('gr-sticker', "await H.custom('Cart', " + CART + ", { panel: false });\nawait H.keepIn(() => WB.stickers.open());\nH.A().editor.sel = new Set(H.A().scene.components.filter((c) => c.type !== 'ground').map((c) => c.id)); H.A().selectionChanged(); H.quiet();\n")
+def _(c):
+    c.tap('#sel-sticker', 700, after=1200)
+    c.tap(c.text('#gallery button', 'Save here'), 700, after=1500)
+
+
+@clip('gr-place', BLANK + "await H.keepIn(() => WB.stickers.open());\n")
+def _(c):
+    c.tap('#btn-sticker', 700, after=1200)
+    c.tap(c.el("document.querySelector('#gallery .g-icon')"), 700, after=1200)
+    c.tap(c.el("document.querySelector('#gallery .g-icon')"), 700, after=1200)
+    c.tap((560, 330), 700, after=700)
+    c.key('Escape')
+    c.tap('#btn-run', 600, after=2200)
+
+
+# ---- Saving and sharing -----------------------------------------------------------------------------
+@clip('sv-menu', "await H.example('Walking legs', { graph: false });\nawait H.keepIn(() => H.$('[data-act=\"gallery\"]').click());\nH.quiet();\n")
+def _(c):
+    c.menu()
+    c.tap('#mi-save-gallery', 600, after=1200)
+    c.menu('gallery')
+    c.wait(1800)
+
+
+@clip('sv-export', "await H.example('Walking legs', { graph: false });\n")
+def _(c):
+    c.menu('export')
+    c.wait(400)
+    c.tap('[data-seg="format"] [data-value="svg"]', 700, after=600)
+    c.tap('[data-seg="style"] [data-value="print"]', 600, after=600)
+    c.tap('[data-seg="format"] [data-value="pdf"]', 600, after=1400)
+
+
+@clip('sv-share', "await H.example('Walking legs', { graph: false });\n")
+def _(c):
+    c.menu('share')
+    c.wait(1000)
+    c.tap('#share-copy', 700, after=1600)
+
+
+# ---- Live boards ------------------------------------------------------------------------------------
+@clip('li-laser', "await H.example('Planetary gears', { panel: false, graph: false, run: true });\n")
+def _(c):
+    c.tap('[data-tool="laser"]', 450, after=250)
+    c.js('CLIP.quiet(true)')
+    x, y = c.page.evaluate("() => { const b = H.A().scene.components.map(worldBox), m = (i, f) => f(...b.map((q) => q[i])); return CLIP.world((m(0, Math.min) + m(2, Math.max)) / 2, (m(1, Math.min) + m(3, Math.max)) / 2); }")
+    c.hover([(x + 60, y - 40), (x, y - 90), (x - 80, y), (x, y + 90), (x + 90, y), (x + 20, y - 80)], 2400)
+    c.wait(900)
+    c.js('CLIP.quiet(false)')
+
+
+@clip('li-people', "await H.example('Planetary gears', { graph: false });\nawait H.menu('share'); await H.sleep(1200); H.A().closeSheets(); await H.sleep(400); H.quiet();\n")
+def _(c):
+    c.tap('#live-pill', 700, after=1600)
+    c.key('Escape'); c.wait(300)
+    c.menu('share')
+    c.wait(1500)
+
+
+# ---- Look and language ------------------------------------------------------------------------------
+SETTINGS = "await H.example('Walking legs', { graph: false });\nH.A().openSettings(); await H.sleep(500);\n"
+
+
+@clip('lk-theme', SETTINGS)
+def _(c):
+    t = c.page.evaluate("() => H.dark() ? 'light' : 'dark'")
+    back = 'dark' if t == 'light' else 'light'
+    c.tap(f'[data-seg="theme"] [data-value="{t}"]', 700, after=1200)
+    c.tap(f'[data-seg="theme"] [data-value="{back}"]', 600, after=900)
+    c.tap('[data-seg="grid"] [data-value="lines"]', 600, after=1200)
+
+
+@clip('lk-lang', SETTINGS)
+def _(c):
+    c.tap('#lang-btn', 700, after=700)
+    c.tap('#lang-menu [data-lang="hu"]', 700, after=1600)
+    c.tap('#lang-btn', 600, after=600)
+    c.tap('#lang-menu [data-lang="en"]', 600, after=1200)

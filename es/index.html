@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics Lab: un laboratorio de mecánica gratis en tu navegador</title>
+<meta name="description" content="Construye mecanismos con barras, ruedas, engranajes, muelles y motores y mira cómo se mueven. Vierte agua y arena, dibuja tus propias formas, pon todo en una gráfica y calcula las cargas de una viga. Gratis, en tu navegador, en cualquier dispositivo.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Physics-Lab-site/es/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Physics-Lab-site/ar/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Physics-Lab-site/zh/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Physics-Lab-site/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Physics-Lab-site/fr/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Physics-Lab-site/de/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Physics-Lab-site/hi/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Physics-Lab-site/hu/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Physics-Lab-site/it/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Physics-Lab-site/ja/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Physics-Lab-site/pt/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Physics-Lab-site/ru/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Physics-Lab-site/es/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Physics-Lab-site/tr/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Physics-Lab-site/uk/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Physics-Lab-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Physics Lab">
+<meta property="og:title" content="Physics Lab: un laboratorio de mecánica gratis en tu navegador">
+<meta property="og:description" content="Construye mecanismos con barras, ruedas, engranajes, muelles y motores y mira cómo se mueven. Vierte agua y arena, dibuja tus propias formas, pon todo en una gráfica y calcula las cargas de una viga. Gratis, en tu navegador, en cualquier dispositivo.">
+<meta property="og:url" content="https://citromoseper.github.io/Physics-Lab-site/es/">
+<meta property="og:image" content="https://citromoseper.github.io/Physics-Lab-site/img/og.png">
+<meta property="og:locale" content="es">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Physics Lab", "url": "https://citromoseper.github.io/Physics-Lab-site/es/", "inLanguage": "es"}, {"@type": "WebApplication", "name": "Physics Lab", "url": "https://citromoseper.github.io/Physics-Lab/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "A modern web browser", "description": "Construye mecanismos con barras, ruedas, engranajes, muelles y motores y mira cómo se mueven. Vierte agua y arena, dibuja tus propias formas, pon todo en una gráfica y calcula las cargas de una viga. Gratis, en tu navegador, en cualquier dispositivo.", "image": "https://citromoseper.github.io/Physics-Lab-site/img/og.png", "inLanguage": ["ar", "zh", "en", "fr", "de", "hi", "hu", "it", "ja", "pt", "ru", "es", "tr", "uk"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Nemes Dániel", "url": "https://github.com/CITROMOSEPER"}, "sameAs": ["https://github.com/CITROMOSEPER/Physics-Lab"], "softwareHelp": "https://citromoseper.github.io/Physics-Lab-site/es/tutorials/"}]}</script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Ir al contenido</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../es/">
+      <img src="../img/icon.svg" alt="" width="34" height="34">
+      <span>Physics Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../es/features/">Funciones</a>
+      <a class="opt" href="../es/tutorials/">Tutoriales</a>
+      <a class="opt" href="../es/support/">Apoyar</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Physics-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">Español</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../ar/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../hi/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../hu/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../it/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es" aria-current="true"><span>Español</span><small>Spanish</small></a></li><li><a href="../tr/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Modo oscuro">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Physics-Lab/">Abrir la app</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="display"><span>Construye una máquina.</span> <mark>Mira cómo se mueve.</mark></h1>
+        <p class="lead">Un laboratorio de física gratis para dedo, lápiz y ratón, directamente en tu navegador. Une barras, ruedas, engranajes y muelles, ponlo en marcha y tira de ellos mientras se mueven. Vierte agua y arena por encima y sigue velocidades, fuerzas y energía en una gráfica.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://citromoseper.github.io/Physics-Lab/"><span>Empezar a construir</span> <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="../es/tutorials/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M9 20h6M12 16v4"/><path d="M8 11l3 2 5-5" stroke="#ff3b30"/></svg>
+            <span>Ver el recorrido</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-clip" data-shot="hero" src="../img/hero-light.webp" alt="Physics Lab en marcha: un par de patas mecánicas camina; después alguien vierte agua y arena en un tanque donde flotan bloques y una barquita." width="960" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Physics Lab">
+    <div class="wrap">
+      <span>Ordenadores, tabletas y móviles</span><span>14 idiomas</span><span>Funciona sin conexión</span><span>Se instala como app</span><span>Código abierto</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Mecánica de verdad, en la pizarra.</h2>
+        <p>Un simulador real bajo una interfaz de cristal tranquila, para aprender y probar ideas.</p>
+      </div>
+      <div class="cards"><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M14 6h20M24 6l11 24" stroke-width="3.5"/><circle cx="36" cy="33" r="6" fill="#ff9500" fill-opacity="0.25" stroke="#ff9500" stroke-width="3.5"/><path d="M8 33q14 12 20 8" stroke="#1a6bff" stroke-width="3" stroke-dasharray="2 6"/></svg><h3 class="display">Una simulación de verdad</h3><p>Las uniones son exactas, no elásticas, así que un péndulo conserva su periodo y su energía. Los contactos tienen fricción y rebote, las cuerdas pasan por poleas y un motor puede calarse. Los resultados se comprueban con las fórmulas.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ink" cx="17" cy="28" r="10" stroke-width="3.5"/><path class="ink" d="M17 14v4M17 38v4M3 28h4M27 28h4M7 18l3 3M24 35l3 3M7 38l3-3" stroke-width="3.5"/><circle cx="17" cy="28" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="36" cy="14" r="6" stroke="#34c759" stroke-width="3.5"/><path d="M36 4v3M36 21v3M26 14h3M43 14h3" stroke="#34c759" stroke-width="3.5"/></svg><h3 class="display">Todos los componentes que necesitas</h3><p>Barras, ruedas, engranajes, correas, muelles, amortiguadores, cuerdas, motores, actuadores, carriles y pivotes. Se unen donde se tocan, sin más pasos.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25q4-4 8 0t8 0 8 0 8 0v15H8z" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><path class="ink" d="M5 12v31h38V12" stroke-width="3.5"/><rect x="19" y="12" width="11" height="11" rx="2" fill="#ffcc00" fill-opacity="0.35" stroke="#ff9500" stroke-width="3" transform="rotate(8 24 18)"/></svg><h3 class="display">Agua, arena y gelatina</h3><p>Vierte agua, aceite, miel, arena, grava o gelatina, incluso a mano mientras se mueve. Las cosas flotan o se hunden, el agua hace girar una rueda y la arena se amontona.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30C4 18 16 8 24 13s14-2 16 8-6 9-9 15-16 6-21-6z" fill="#af52de" fill-opacity="0.18" stroke="#af52de" stroke-width="3.5"/><path class="ink" d="M29 35l12-12 4 4-12 12-6 2z" stroke-width="3"/></svg><h3 class="display">Formas dibujadas a mano</h3><p>Dibuja cualquier contorno y será un cuerpo sólido que cae, rueda y flota. O fíjalo y será una rampa, un embudo o un tanque.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20q17 26 34 0z" fill="#ff3b30" fill-opacity="0.18" stroke="#ff3b30" stroke-width="3"/><path class="ink" d="M5 20h38M7 20l-4 8h8zM41 20l-4 8h8z" stroke-width="3.5"/><path d="M24 4v10M20 10l4 5 4-5" stroke="#1a6bff" stroke-width="3"/></svg><h3 class="display">Análisis de cargas</h3><p>Para vigas, pórticos y celosías en reposo: esfuerzo cortante, momento flector, esfuerzo normal y flecha a lo largo de cada barra, y lo que sostiene cada apoyo.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M8 6v34h34" stroke-width="3.5"/><path d="M11 26c4-14 8-14 12 0s8 12 12 0l4-10" stroke="#1a6bff" stroke-width="3.5"/><path d="M11 16c8 0 12 14 28 15" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Gráficas de todo</h3><p>Pon posiciones, velocidades, fuerzas, pares, potencia o energía en una gráfica mientras se mueve, y guárdalas como tabla.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 8v24M4 20h5l2-6 4 12 4-12 4 12 2-6h5" stroke-width="3.5"/><path d="M30 18l12 12-6 1-3 6z" fill="#34c759" fill-opacity="0.25" stroke="#34c759" stroke-width="3"/></svg><h3 class="display">Tira de él mientras se mueve</h3><p>Agarra cualquier componente y tira. Ralentiza el tiempo, avanza paso a paso o lleva todo el montaje a la Luna.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M10 36L38 30" stroke-width="7"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/></svg><h3 class="display">Construir juntos, en vivo</h3><p>Comparte un enlace y otros construyen el montaje contigo en tiempo real, cada uno con un puntero láser de su color. Un teléfono se une con un código QR.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 33l6-11 11 11" stroke="#1a6bff" stroke-width="3"/><circle cx="18" cy="22" r="2.5" fill="#1a6bff" stroke="#1a6bff"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Exportaciones que se vuelven a abrir</h3><p>PNG, SVG, PDF y más, como en pantalla o en blanco y negro para imprimir. Cada exportación lleva el montaje dentro, listo para abrir y editar.</p></article></div>
+      <a class="more" href="../es/features/">Ver todo lo que puede hacer <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Se aprende en unos minutos</h2>
+        <p>Cada paso muestra dónde tocar. Pruébalo mientras lees.</p>
+      </div>
+      <div class="teasers"><a class="teaser" href="../es/tutorials/#tutStart"><img data-shot="start-examples" src="../img/shots/start-examples-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Primeros pasos</span></a><a class="teaser" href="../es/tutorials/#tutGears"><img data-shot="ge-mesh" src="../img/shots/ge-mesh-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Engranajes, motores y correas</span></a><a class="teaser" href="../es/tutorials/#tutRun"><img data-shot="ru-pull" src="../img/shots/ru-pull-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Mientras se mueve</span></a><a class="teaser" href="../es/tutorials/#tutWater"><img data-shot="wa-draw" src="../img/shots/wa-draw-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Agua, arena y gelatina</span></a><a class="teaser" href="../es/tutorials/#tutShapes"><img data-shot="sh-draw" src="../img/shots/sh-draw-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Tus propias formas</span></a><a class="teaser" href="../es/tutorials/#tutLoads"><img data-shot="lo-mode" src="../img/shots/lo-mode-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Análisis de cargas</span></a></div>
+      <a class="more" href="../es/tutorials/">Abrir los tutoriales <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block last">
+    <div class="wrap"><div class="support">
+        <div class="text">
+          <p class="hand">¡gracias!</p>
+          <h2 class="display">Physics Lab es gratis, y siempre lo será.</h2>
+          <p class="lead">La crea un estudiante en Budapest en su tiempo libre. Si te ayuda, una pequeña propina hace que sigan llegando funciones nuevas.</p>
+        </div>
+        <div class="actions">
+          <a class="coffee" href="https://ko-fi.com/citromoseper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
+            <span>Invítame a un café</span>
+          </a>
+          <a class="sponsor" href="https://github.com/sponsors/CITROMOSEPER">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <span>Patrocinar en GitHub</span>
+          </a>
+          <a class="star" href="https://github.com/CITROMOSEPER/Physics-Lab">O dale una estrella en GitHub</a>
+        </div>
+      </div></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Physics-Lab/">Abrir la app</a>
+      <a href="../es/features/">Funciones</a>
+      <a href="../es/tutorials/">Tutoriales</a>
+      <a href="../es/support/">Apoyar</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab">Código fuente</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab/blob/main/LICENSE">Licencia</a>
+      <a href="https://github.com/CITROMOSEPER/Physics-Lab/blob/main/THIRD-PARTY-NOTICES.md">Avisos de terceros</a>
+      <a href="../es/privacy/">Privacidad</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+      <a href="https://citromoseper.github.io/Circuit-Lab-site/">Circuit Lab</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
