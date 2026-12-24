@@ -2,7 +2,7 @@
 A clip is a setup (JavaScript run in the app first, with the helpers of clips.js as H, not recorded) and the actions
 (recorded), using clips.Clip as c.
 
-Coordinates are those of a 1024 × 640 window; c.at(x, y) is a place on the board in grid steps (10 cm). Parts are found by
+Coordinates are those of a 1024 × 640 window; c.at(x, y) is a place on the board in grid steps (10 cm; in optics 10 mm). Parts are found by
 name (B1), by the id a scene gave them, or as type:n ('bar:2', the second bar)."""
 
 CLIPS = {}
@@ -319,6 +319,71 @@ def _(c):
     y = r[1] + r[3] * 0.4
     c.hover([(r[0] + r[2] * 0.15, y), (r[0] + r[2] * 0.9, y), (r[0] + r[2] * 0.5, y)], 3200)
     c.wait(900)
+
+
+# ---- Optics -----------------------------------------------------------------------------------------
+@clip('op-new', "await H.example('Four-bar linkage', { graph: false });\n")
+def _(c):
+    c.menu('new')
+    c.tap('#sheet-kind [data-value="optics"]', 700, after=700)
+    c.tap('#sheet-infinite', 700, after=700)
+    c.js('H.quiet()')
+    c.tap(PART.format('laser'), 600, after=250); c.tap(c.at(-2, 1), 600, after=600)
+    c.tap(PART.format('lens'), 600, after=250); c.tap(c.at(8, 1), 600, after=900)
+    c.key('Escape'); c.wait(1000)
+
+
+@clip('op-align', "await H.custom('Periscope', [H.part('laser', -9, 3, { w: 1.5 }), H.part('prism', 0, 3, { kind: '90', glass: 'N-BK7' }, { rot: -45 }), H.part('lens', 7, -1, { f: 60 }, { rot: 90 })], { optics: true, panel: false });\n" + view(-12, -8, 12, 7))
+def _(c):
+    p = c.part('prism:1'); c.move(p, 600); c.page.mouse.down(); c.wait(150)
+    c._glide(p[0], p[1] - 60, 800); c.wait(300); c._glide(p[0], p[1] + 14, 900); c.wait(500); c.page.mouse.up(); c.wait(500)
+    x = c.page.evaluate("() => { const b = app.editor.beamsNow(new Set()).find(([a, b]) => Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) > 4); return CLIP.world(b[0][0], -3); }")
+    p = c.part('lens:1'); c.move(p, 700); c.page.mouse.down(); c.wait(150)
+    c._glide(x[0] + 60, x[1], 1000); c._glide(x[0] + 3, x[1], 900); c.wait(900); c.page.mouse.up(); c.wait(600)
+    c.key('Escape'); c.wait(1100)
+
+
+@clip('op-turn', "await H.example('Three polarizers', { panel: true });\nawait H.select('polarizer:2');\n")
+def _(c):
+    for v in ('0', '20', '45', '70', '45'):
+        c.tap(c.el(row('Axis')), 450, after=100); c.key('Control+a'); c.type(v); c.key('Enter'); c.wait(850)
+    c.wait(700)
+
+
+@clip('op-waves', "await H.custom('Two slits', [H.part('laser', 0, 0, { w: 2 }), H.part('slits', 5, 0, { n: 2, w: 40, d: 250 }), H.part('screen', 22, 0, { w: 8, h: 4, view: 'both', cs: 16, cx: -7, cy: -8 })], { optics: true, panel: true });\nawait H.select('slits:1');\n")
+def _(c):
+    for lab, v in (('Between their middles', '400'), ('Between their middles', '150'), ('Width', '20')):
+        c.tap(c.el(row(lab)), 600, after=150); c.key('Control+a'); c.type(v); c.key('Enter'); c.wait(1400)
+
+
+# ---- Measurements and solutions ---------------------------------------------------------------------
+@clip('me-sheet', "await H.example('Magneto-optics: TGG crystal', { panel: false }); await H.frame();\n")
+def _(c):
+    c.wait(700)
+    p = c.page.evaluate("() => { const q = SHEET_PILL(cardBox(CLIP.part('sheet:1'))); return CLIP.world(q[0] + q[2] / 2, q[1] + q[3] / 2); }")
+    c.tap(p, 800, after=1800)
+    c.js("H.$('#bn-how-box').scrollIntoView({ behavior: 'smooth', block: 'center' });")
+    c.move(c.el("H.$('#bn-how-box')"), 900); c.wait(2600)
+
+
+@clip('me-sweep', "await H.example('Potassium permanganate, thinner and thinner', { panel: false });\nH.A().bench.change((t) => { t.rows = []; delete t.res; }); await H.sleep(300); H.A().openBench(); await H.sleep(500); H.$('#bn-go').scrollIntoView({ block: 'center' }); await H.sleep(300);\n")
+def _(c):
+    c.tap('#bn-go', 800, after=300)
+    c.page.wait_for_function("() => !app.bench.busy", timeout=15000)
+    c.wait(400); c.js("H.$('#bn-canvas').scrollIntoView({ behavior: 'smooth', block: 'center' })"); c.wait(2200)
+
+
+@clip('me-micro', "await H.custom('Under the microscope', [H.part('microscope', 0, 0, { cs: 16, cx: 13, cy: 0, what: 'lines', obj: '20' })], { optics: true, panel: true });\nawait H.select('microscope:1');\n")
+def _(c):
+    for v in ('5×', '50×', '100× / 1.3'):
+        c.tap(c.el(row('Objective')), 600, after=450)
+        c.tap(c.el(f"[...document.querySelectorAll('.mi, [role=option]')].filter((e) => e.offsetParent).find((e) => e.textContent.trim().startsWith({v!r}))"), 500, after=1300)
+
+
+@clip('me-mix', "await H.custom('Acid and lye', H.of('Acid, lye and an indicator').filter((p) => p.type !== 'text' && p.type !== 'sheet'), { optics: true, panel: true });\nawait H.select('cuvette:1'); CLIP.row('Its volume').scrollIntoView({ block: 'center' }); await H.sleep(300);\n")
+def _(c):
+    for v in ('8', '10', '12'):
+        c.tap(c.el(row('Its volume')), 600, after=150); c.key('Control+a'); c.type(v); c.key('Enter'); c.wait(1500)
 
 
 # ---- Groups and stickers ----------------------------------------------------------------------------

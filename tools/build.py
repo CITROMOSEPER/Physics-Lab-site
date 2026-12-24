@@ -176,8 +176,12 @@ CARD_ICONS = [
     '<path class="ink" d="M10 36L38 30" stroke-width="7"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/>',
     # Exports that open again: a page with the mechanism inside it
     '<rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 33l6-11 11 11" stroke="#1a6bff" stroke-width="3"/><circle cx="18" cy="22" r="2.5" fill="#1a6bff" stroke="#1a6bff"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/>',
+    # The optical bench: a prism, a beam into it and its colors
+    '<path class="ink" d="M24 9l15 27H9z" stroke-width="3.5"/><path d="M3 27l13-4" stroke="#8e8e93" stroke-width="3.5"/><path d="M32 23l13 1" stroke="#ff3b30" stroke-width="3"/><path d="M33 26l12 4" stroke="#34c759" stroke-width="3"/><path d="M35 29l10 7" stroke="#1a6bff" stroke-width="3"/>',
+    # Measuring: a cuvette of solution and the line through its readings
+    '<path d="M7 24h12v14a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#af52de" fill-opacity="0.3"/><path class="ink" d="M5 9h16M7 9v29a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9" stroke-width="3.5"/><path d="M27 37l16-22" stroke="#1a6bff" stroke-width="3"/><circle cx="30" cy="33" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="35.5" cy="25" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="41" cy="18" r="2.5" fill="#ff9500" stroke="#ff9500"/>',
 ]
-CARD_ORDER = [1, 4, 2, 3, 5, 6, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 6, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):
@@ -210,7 +214,7 @@ def support_box(T, heading='h2'):
 
 def home_body(lang, T, here):
     teasers = ''.join(
-        f'<a class="teaser" href="{here}tutorials/#{tu["key"]}"><img data-shot="{tu["steps"][0][1]}" src="{{ROOT}}img/shots/{tu["steps"][0][1]}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(tu["key"])}</span></a>'
+        f'<a class="teaser" href="{here}tutorials/#{tu["key"]}"><img data-shot="{tu.get("teaser") or tu["steps"][0][1]}" src="{{ROOT}}img/shots/{tu.get("teaser") or tu["steps"][0][1]}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(tu["key"])}</span></a>'
         for tu in SITE['tutorials'] if tu['key'] in SITE['teasers'])
     return f'''<section class="hero" id="top">
     <div class="wrap">

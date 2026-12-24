@@ -213,6 +213,49 @@
    ]
   },
   {
+   "key": "tutOptics",
+   "steps": [
+    [
+     "op1",
+     "op-new"
+    ],
+    [
+     "op2",
+     "op-align"
+    ],
+    [
+     "op3",
+     "op-turn"
+    ],
+    [
+     "op4",
+     "op-waves"
+    ]
+   ],
+   "teaser": "op-waves"
+  },
+  {
+   "key": "tutMeasure",
+   "steps": [
+    [
+     "me1",
+     "me-sheet"
+    ],
+    [
+     "me2",
+     "me-sweep"
+    ],
+    [
+     "me3",
+     "me-micro"
+    ],
+    [
+     "me4",
+     "me-mix"
+    ]
+   ]
+  },
+  {
    "key": "tutGroups",
    "steps": [
     [
@@ -276,9 +319,9 @@
  "teasers": [
   "tutStart",
   "tutGears",
-  "tutRun",
   "tutWater",
-  "tutShapes",
-  "tutLoads"
+  "tutLoads",
+  "tutOptics",
+  "tutMeasure"
  ]
 }

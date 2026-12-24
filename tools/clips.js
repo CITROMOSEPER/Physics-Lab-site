@@ -10,7 +10,7 @@ window.H = (() => {
   const byText = (sel, text) => [...document.querySelectorAll(sel)].find((e) => e.textContent.trim() === text)
     || [...document.querySelectorAll(sel)].find((e) => e.textContent.trim().startsWith(text));
 
-  /* What a scene is put together from (all in grid steps of 10 cm, y down), as in the app's js/examples.js. */
+  /* What a scene is put together from (all in grid steps, y down: 10 cm in mechanics, 10 mm in optics), as in the app's js/examples.js. */
   let n = 0;
   const part = (type, x, y, props = {}, more = {}) => ({ id: 'k' + (n++).toString(36), type, x, y, props, ...more });
   const line = (type, x1, y1, x2, y2, props = {}, more = {}) => part(type, x1, y1, props, { q: [[x2 - x1, y2 - y1]], ...more });
@@ -24,14 +24,14 @@ window.H = (() => {
     A().loadExample(ex); await sleep(500);
     if (graph !== null && !!A().settings.scope !== graph) A().toggleScope(graph);
     if (side !== null) panel(side);
-    if (!A().loadMode) { A().resetSim(); A().setRunning(run); }          // (an example starts by itself)
+    if (!A().loadMode && !A().optics) { A().resetSim(); A().setRunning(run); }          // (an example starts by itself)
     await sleep(300);
     A().editor.fit(false); if (most && A().editor.scale > most) zoom(most / A().editor.scale);
     await sleep(300);
     $('#toast').classList.remove('on');
   }
   const example = (name, o) => load(EXAMPLES.find((x) => x.name === name), o);
-  const custom = (name, components, o = {}) => load({ name, mode: o.mode, build: () => ({ title: name, components, ...(o.settings ? { settings: o.settings } : {}), ...(o.traces ? { scope: { timeDiv: o.timeDiv || 0.5, traces: o.traces } } : {}) }) }, o);
+  const custom = (name, components, o = {}) => load({ name, mode: o.mode, optics: o.optics, build: () => ({ ...(o.optics ? { kind: 'optics' } : {}), title: name, components, ...(o.settings ? { settings: o.settings } : {}), ...(o.traces ? { scope: { timeDiv: o.timeDiv || 0.5, traces: o.traces } } : {}) }) }, o);
   /* Zoom the view by k around the middle of the room the panels leave. */
   function zoom(k) {
     const ed = A().editor, ins = A().insets();
@@ -56,6 +56,8 @@ window.H = (() => {
       step();
     });
   }
+  /* Everything on the board, as large as the window lets it be. */
+  const frame = () => { const b = A().scene.components.map((c) => A().editor.boxNow(c)); return fly([Math.min(...b.map((q) => q[0])) - 0.6, Math.min(...b.map((q) => q[1])) - 0.6, Math.max(...b.map((q) => q[2])) + 0.6, Math.max(...b.map((q) => q[3])) + 0.6], 0); };
   const panel = (on) => { A().settings.inspector = on; A().applyPanels(); };
   const select = async (...refs) => { A().editor.sel = A().withGroups(new Set(refs.map((r) => CLIP.part(r).id))); A().selectionChanged(); await sleep(350); };
   /* The dock scrolled so that this part's button is in the middle of it. */
@@ -64,7 +66,7 @@ window.H = (() => {
   /* The gallery (or the stickers) kept in this browser, chosen before the clip. */
   const keepIn = async (open) => { open(); await sleep(800); const k = byText('#gallery button', 'Keep it in this browser'); if (k) { k.click(); await sleep(900); } A().closeSheets(); await sleep(300); };
   const quiet = () => $('#toast').classList.remove('on');
-  return { sleep, $, A, dark, byText, part, line, poly, tank, of, scaled, example, custom, zoom, fly, panel, select, dock, menu, keepIn, quiet };
+  return { sleep, $, A, dark, byText, part, line, poly, tank, of, scaled, example, custom, zoom, fly, frame, panel, select, dock, menu, keepIn, quiet };
 })();
 
 (() => {
