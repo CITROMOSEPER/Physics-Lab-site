@@ -256,6 +256,23 @@
    ]
   },
   {
+   "key": "tutNova",
+   "steps": [
+    [
+     "no1",
+     "nv-key"
+    ],
+    [
+     "no2",
+     "nv-open"
+    ],
+    [
+     "no3",
+     "nv-ask"
+    ]
+   ]
+  },
+  {
    "key": "tutGroups",
    "steps": [
     [

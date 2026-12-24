@@ -157,7 +157,16 @@
   "me3T": "Look through the microscope",
   "me3P": "Choose what is on its table and the “Objective”. It shows only the detail that objective can really tell apart.",
   "me4T": "Mix solutions",
-  "me4P": "Pour one solution to another in a cuvette and add an indicator. With as much lye as acid, the color turns."
+  "me4P": "Pour one solution to another in a cuvette and add an indicator. With as much lye as acid, the color turns.",
+  "f12t": "Nova, the AI that knows your scene",
+  "f12p": "Ask about a part or the whole scene. Nova sees the live values, explains, reviews what you made, and builds or changes things for you, with your own AI key.",
+  "tutNova": "Nova",
+  "no1T": "Add your own key",
+  "no1P": "In Settings → AI, choose a provider and paste your API key. It stays in your browser.",
+  "no2T": "Ask about the scene",
+  "no3T": "Ask about a part",
+  "no3P": "Select parts and press the sparkle in the bar: Nova’s answer is about just those.",
+  "no2P": "Menu → “Nova” (or Ctrl + B) opens Nova beside the board. Ask how the scene works or why it doesn’t, or what to build: Nova sees the live values and can build and change things for you."
  },
  "hu": {
   "skip": "Ugrás a tartalomra",
@@ -317,7 +326,16 @@
   "me3T": "Nézz a mikroszkópba",
   "me3P": "Válaszd ki, mi legyen a tárgyasztalon, és az „Objektív” értékét. Csak azt a részletet mutatja, amit az az objektív tényleg fel tud bontani.",
   "me4T": "Keverj oldatokat",
-  "me4P": "Önts egy oldatot a másikhoz a küvettában, és tegyél bele indikátort. Amikor ugyanannyi a lúg, mint a sav, megváltozik a szín."
+  "me4P": "Önts egy oldatot a másikhoz a küvettában, és tegyél bele indikátort. Amikor ugyanannyi a lúg, mint a sav, megváltozik a szín.",
+  "f12t": "Nova, az AI, amely ismeri a jelenetedet",
+  "f12p": "Kérdezz egy alkatrészről vagy az egész jelenetről. Nova látja az élő értékeket, elmagyaráz, átnézi, amit csináltál, és épít vagy módosít helyetted, a saját AI-kulcsoddal.",
+  "tutNova": "Nova",
+  "no1T": "Add meg a saját kulcsodat",
+  "no1P": "A Beállítások → AI alatt válassz szolgáltatót, és illeszd be az API-kulcsodat. A böngésződben marad.",
+  "no2T": "Kérdezz a jelenetről",
+  "no3T": "Kérdezz egy alkatrészről",
+  "no3P": "Jelölj ki alkatrészeket, és nyomd meg a csillagot a sávban: Nova válasza csak azokról szól.",
+  "no2P": "A Menü → „Nova” (vagy Ctrl + B) a tábla mellett nyitja meg Novát. Kérdezd meg, hogyan működik a jelenet, vagy miért nem, vagy kérd, hogy építsen valamit: látja az élő értékeket, és módosítani is tud helyetted."
  },
  "de": {
   "skip": "Zum Inhalt springen",
@@ -477,7 +495,16 @@
   "me3T": "Durchs Mikroskop schauen",
   "me3P": "Wähle, was auf dem Tisch liegt, und das „Objektiv“. Zu sehen ist nur, was dieses Objektiv wirklich auflösen kann.",
   "me4T": "Lösungen mischen",
-  "me4P": "Gieß in einer Küvette eine Lösung zur anderen und gib einen Indikator dazu. Bei gleich viel Lauge wie Säure schlägt die Farbe um."
+  "me4P": "Gieß in einer Küvette eine Lösung zur anderen und gib einen Indikator dazu. Bei gleich viel Lauge wie Säure schlägt die Farbe um.",
+  "f12t": "Nova, die KI, die deine Szene kennt",
+  "f12p": "Frag nach einem Teil oder der ganzen Szene. Nova sieht die Live-Werte, erklärt, prüft, was du gebaut hast, und baut oder ändert Dinge für dich, mit deinem eigenen KI-Schlüssel.",
+  "tutNova": "Nova",
+  "no1T": "Eigenen Schlüssel hinzufügen",
+  "no1P": "Wähle unter Einstellungen → KI einen Anbieter und füge deinen API-Schlüssel ein. Er bleibt in deinem Browser.",
+  "no2T": "Frag zur Szene",
+  "no3T": "Nach einem Bauteil fragen",
+  "no3P": "Wähle Bauteile aus und drücke den Funken in der Leiste: Novas Antwort bezieht sich nur auf diese.",
+  "no2P": "Menü → „Nova“ (oder Strg + B) öffnet Nova neben der Tafel. Frag, wie die Szene funktioniert oder warum nicht, oder was gebaut werden soll: Nova sieht die Live-Werte und kann für dich bauen und ändern."
  },
  "fr": {
   "skip": "Aller au contenu",
@@ -637,7 +664,16 @@
   "me3T": "Regarder au microscope",
   "me3P": "Choisissez ce qui est sur la platine et l’« Objectif ». On ne voit que les détails que cet objectif distingue vraiment.",
   "me4T": "Mélanger des solutions",
-  "me4P": "Versez une solution dans une autre dans une cuve et ajoutez un indicateur. Quand il y a autant de base que d’acide, la couleur vire."
+  "me4P": "Versez une solution dans une autre dans une cuve et ajoutez un indicateur. Quand il y a autant de base que d’acide, la couleur vire.",
+  "f12t": "Nova, l’IA qui connaît votre montage",
+  "f12p": "Posez une question sur une pièce ou sur tout le montage. Nova voit les valeurs en direct, explique, relit ce que vous avez fait, et construit ou modifie pour vous, avec votre propre clé d’IA.",
+  "tutNova": "Nova",
+  "no1T": "Ajouter votre clé",
+  "no1P": "Dans Réglages → IA, choisissez un fournisseur et collez votre clé API. Elle reste dans votre navigateur.",
+  "no2T": "Posez une question sur le montage",
+  "no3T": "Poser une question sur un composant",
+  "no3P": "Sélectionnez des composants et appuyez sur l’étincelle dans la barre : la réponse de Nova ne porte que sur eux.",
+  "no2P": "Menu → « Nova » (ou Ctrl + B) ouvre Nova à côté du tableau. Demandez comment le montage fonctionne, pourquoi il ne fonctionne pas, ou quoi construire : Nova voit les valeurs en direct et peut construire et modifier pour vous."
  },
  "it": {
   "skip": "Vai al contenuto",
@@ -797,7 +833,16 @@
   "me3T": "Guarda al microscopio",
   "me3P": "Scegli cosa c’è sul tavolino e l’“Obiettivo”. Mostra solo i dettagli che quell’obiettivo può davvero distinguere.",
   "me4T": "Mescola soluzioni",
-  "me4P": "Versa una soluzione in un’altra in una cuvetta e aggiungi un indicatore. Quando la base è tanta quanto l’acido, il colore vira."
+  "me4P": "Versa una soluzione in un’altra in una cuvetta e aggiungi un indicatore. Quando la base è tanta quanto l’acido, il colore vira.",
+  "f12t": "Nova, l’IA che conosce il tuo modello",
+  "f12p": "Chiedi di un componente o dell’intero modello. Nova vede i valori dal vivo, spiega, controlla ciò che hai fatto e costruisce o modifica per te, con la tua chiave IA.",
+  "tutNova": "Nova",
+  "no1T": "Aggiungi la tua chiave",
+  "no1P": "In Impostazioni → IA scegli un fornitore e incolla la tua chiave API. Resta nel tuo browser.",
+  "no2T": "Chiedi del modello",
+  "no3T": "Chiedi di un componente",
+  "no3P": "Seleziona dei componenti e premi la scintilla nella barra: la risposta di Nova riguarda solo quelli.",
+  "no2P": "Menu → «Nova» (o Ctrl + B) apre Nova accanto alla lavagna. Chiedi come funziona il modello, perché non funziona o che cosa costruire: Nova vede i valori dal vivo e può costruire e modificare per te."
  },
  "es": {
   "skip": "Ir al contenido",
@@ -957,7 +1002,16 @@
   "me3T": "Mira por el microscopio",
   "me3P": "Elige qué hay en la platina y el «Objetivo». Solo muestra el detalle que ese objetivo puede distinguir de verdad.",
   "me4T": "Mezcla disoluciones",
-  "me4P": "Vierte una disolución en otra en una cubeta y añade un indicador. Cuando hay tanta base como ácido, el color cambia."
+  "me4P": "Vierte una disolución en otra en una cubeta y añade un indicador. Cuando hay tanta base como ácido, el color cambia.",
+  "f12t": "Nova, la IA que conoce tu montaje",
+  "f12p": "Pregunta por una pieza o por todo el montaje. Nova ve los valores en vivo, explica, revisa lo que has hecho y construye o cambia cosas por ti, con tu propia clave de IA.",
+  "tutNova": "Nova",
+  "no1T": "Añade tu propia clave",
+  "no1P": "En Ajustes → IA, elige un proveedor y pega tu clave de API. Se queda en tu navegador.",
+  "no2T": "Pregunta por el montaje",
+  "no3T": "Pregunta por un componente",
+  "no3P": "Selecciona componentes y pulsa la chispa de la barra: la respuesta de Nova trata solo de ellos.",
+  "no2P": "Menú → «Nova» (o Ctrl + B) abre Nova junto a la pizarra. Pregunta cómo funciona el montaje, por qué no, o qué construir: Nova ve los valores en vivo y puede construir y cambiar cosas por ti."
  },
  "pt": {
   "skip": "Ir para o conteúdo",
@@ -1117,7 +1171,16 @@
   "me3T": "Olhe pelo microscópio",
   "me3P": "Escolha o que está na platina e a “Objetiva”. Ele mostra só o detalhe que essa objetiva realmente distingue.",
   "me4T": "Misture soluções",
-  "me4P": "Despeje uma solução em outra em uma cubeta e adicione um indicador. Quando há tanta base quanto ácido, a cor vira."
+  "me4P": "Despeje uma solução em outra em uma cubeta e adicione um indicador. Quando há tanta base quanto ácido, a cor vira.",
+  "f12t": "Nova, a IA que conhece o seu modelo",
+  "f12p": "Pergunte sobre uma peça ou o modelo inteiro. A Nova vê os valores ao vivo, explica, revê o que você fez e monta ou altera coisas por si, com a sua própria chave de IA.",
+  "tutNova": "Nova",
+  "no1T": "Adicione a sua chave",
+  "no1P": "Em Ajustes → IA, escolha um fornecedor e cole a sua chave de API. Fica no seu navegador.",
+  "no2T": "Pergunte sobre o modelo",
+  "no3T": "Pergunte sobre um componente",
+  "no3P": "Selecione componentes e prima a faísca na barra: a resposta da Nova é só sobre eles.",
+  "no2P": "Menu → «Nova» (ou Ctrl + B) abre a Nova ao lado do quadro. Pergunte como funciona o modelo, porque não funciona, ou o que montar: a Nova vê os valores ao vivo e pode montar e alterar coisas por si."
  },
  "ru": {
   "skip": "К содержимому",
@@ -1277,7 +1340,16 @@
   "me3T": "Посмотрите в микроскоп",
   "me3P": "Выберите, что лежит на столике, и «Объектив». Видны только те детали, которые этот объектив действительно различает.",
   "me4T": "Смешайте растворы",
-  "me4P": "Налейте в кювету один раствор к другому и добавьте индикатор. Когда щёлочи столько же, сколько кислоты, цвет меняется."
+  "me4P": "Налейте в кювету один раствор к другому и добавьте индикатор. Когда щёлочи столько же, сколько кислоты, цвет меняется.",
+  "f12t": "Nova, ИИ, который знает вашу сцену",
+  "f12p": "Спросите о детали или обо всей сцене. Nova видит значения вживую, объясняет, проверяет сделанное и собирает или меняет сцену за вас, с вашим собственным ключом ИИ.",
+  "tutNova": "Nova",
+  "no1T": "Добавьте свой ключ",
+  "no1P": "В «Настройки → ИИ» выберите провайдера и вставьте свой API-ключ. Он остаётся в вашем браузере.",
+  "no2T": "Спросите о сцене",
+  "no3T": "Спросите о компоненте",
+  "no3P": "Выделите компоненты и нажмите на искру в панели: ответ Nova будет только о них.",
+  "no2P": "Меню → «Nova» (или Ctrl + B) открывает Nova рядом с доской. Спросите, как работает сцена, почему не работает, или что собрать: Nova видит значения вживую и может собирать и менять за вас."
  },
  "uk": {
   "skip": "До вмісту",
@@ -1437,7 +1509,16 @@
   "me3T": "Подивіться в мікроскоп",
   "me3P": "Виберіть, що лежить на столику, і «Об’єктив». Видно лише ті деталі, які цей об’єктив справді розрізняє.",
   "me4T": "Змішайте розчини",
-  "me4P": "Налийте в кювету один розчин до іншого й додайте індикатор. Коли лугу стільки ж, скільки кислоти, колір змінюється."
+  "me4P": "Налийте в кювету один розчин до іншого й додайте індикатор. Коли лугу стільки ж, скільки кислоти, колір змінюється.",
+  "f12t": "Nova, ШІ, що знає вашу сцену",
+  "f12p": "Запитайте про деталь чи про всю сцену. Nova бачить значення наживо, пояснює, перевіряє зроблене й збирає або змінює сцену за вас, з вашим власним ключем ШІ.",
+  "tutNova": "Nova",
+  "no1T": "Додайте свій ключ",
+  "no1P": "У «Налаштування → ШІ» виберіть провайдера й вставте свій API-ключ. Він залишається у вашому браузері.",
+  "no2T": "Запитайте про сцену",
+  "no3T": "Запитайте про компонент",
+  "no3P": "Виділіть компоненти й натисніть іскру на панелі: відповідь Nova буде лише про них.",
+  "no2P": "Меню → «Nova» (або Ctrl + B) відкриває Nova поруч із дошкою. Запитайте, як працює сцена, чому не працює, або що зібрати: Nova бачить значення наживо й може збирати та змінювати за вас."
  },
  "tr": {
   "skip": "İçeriğe geç",
@@ -1597,7 +1678,16 @@
   "me3T": "Mikroskopla bakın",
   "me3P": "Tablasında ne olacağını ve “Objektif” değerini seçin. Yalnızca o objektifin gerçekten ayırt edebildiği ayrıntıyı gösterir.",
   "me4T": "Çözeltileri karıştırın",
-  "me4P": "Bir küvette bir çözeltiyi diğerine dökün ve belirteç ekleyin. Baz asit kadar olunca renk döner."
+  "me4P": "Bir küvette bir çözeltiyi diğerine dökün ve belirteç ekleyin. Baz asit kadar olunca renk döner.",
+  "f12t": "Nova, sahnenizi tanıyan yapay zekâ",
+  "f12p": "Bir parçayı ya da sahnenin tamamını sorun. Nova canlı değerleri görür, açıklar, yaptığınızı gözden geçirir ve sizin için kurar veya değiştirir; kendi yapay zekâ anahtarınızla.",
+  "tutNova": "Nova",
+  "no1T": "Kendi anahtarınızı ekleyin",
+  "no1P": "Ayarlar → Yapay zekâ’da bir sağlayıcı seçin ve API anahtarınızı yapıştırın. Tarayıcınızda kalır.",
+  "no2T": "Sahneyi sorun",
+  "no3T": "Bir parçayı sorun",
+  "no3P": "Parçaları seçin ve çubuktaki kıvılcıma basın: Nova’nın cevabı yalnızca onlarla ilgili olur.",
+  "no2P": "Menü → “Nova” (ya da Ctrl + B) Nova’yı tahtanın yanında açar. Sahnenin nasıl çalıştığını, neden çalışmadığını ya da ne kurulacağını sorun: Nova canlı değerleri görür ve sizin için kurup değiştirebilir."
  },
  "zh": {
   "skip": "跳到内容",
@@ -1757,7 +1847,16 @@
   "me3T": "用显微镜观察",
   "me3P": "选择载物台上的样品和“物镜”。它只显示该物镜真正能分辨的细节。",
   "me4T": "混合溶液",
-  "me4P": "在比色皿中把一种溶液倒入另一种，再加指示剂。碱与酸等量时，颜色就会改变。"
+  "me4P": "在比色皿中把一种溶液倒入另一种，再加指示剂。碱与酸等量时，颜色就会改变。",
+  "f12t": "Nova，了解你场景的 AI",
+  "f12p": "询问某个部件或整个场景。Nova 能看到实时数值，会解释、检查你的作品，还能替你搭建或修改，使用你自己的 AI 密钥。",
+  "tutNova": "Nova",
+  "no1T": "添加你自己的密钥",
+  "no1P": "在 设置 → AI 中选择服务商并粘贴你的 API 密钥。它只保存在你的浏览器中。",
+  "no2T": "询问场景",
+  "no3T": "询问某个元件",
+  "no3P": "选中元件，按工具栏里的闪光图标：Nova 只针对这些元件回答。",
+  "no2P": "菜单 →“Nova”（或 Ctrl + B）会在白板旁打开 Nova。问它场景如何工作、为什么不工作，或让它搭建：Nova 能看到实时数值，还能替你搭建和修改。"
  },
  "ja": {
   "skip": "本文へ移動",
@@ -1917,7 +2016,16 @@
   "me3T": "顕微鏡をのぞく",
   "me3P": "ステージに載せるものと「対物レンズ」を選びます。その対物レンズで本当に見分けられる細かさだけが見えます。",
   "me4T": "溶液を混ぜる",
-  "me4P": "キュベットの中で溶液を混ぜ、指示薬を加えます。塩基が酸と同じ量になると、色が変わります。"
+  "me4P": "キュベットの中で溶液を混ぜ、指示薬を加えます。塩基が酸と同じ量になると、色が変わります。",
+  "f12t": "Nova、シーンを理解する AI",
+  "f12p": "部品について、またはシーン全体について質問しましょう。Nova はリアルタイムの値を見て、説明し、作ったものを見直し、あなたの代わりに組み立てたり変更したりします。AI キーはあなた自身のもの。",
+  "tutNova": "Nova",
+  "no1T": "自分のキーを追加",
+  "no1P": "設定 → AI でプロバイダーを選び、API キーを貼り付けます。キーはブラウザーに保存されます。",
+  "no2T": "シーンについて聞く",
+  "no3T": "部品について質問する",
+  "no3P": "部品を選んでバーのきらめきボタンを押すと、Nova はその部品についてだけ答えます。",
+  "no2P": "メニュー →「Nova」（または Ctrl + B）でボードの横に Nova が開きます。シーンがどう動くか、なぜ動かないか、何を作るかを聞いてみましょう。Nova はリアルタイムの値を見て、組み立てたり変更したりできます。"
  },
  "ar": {
   "skip": "انتقل إلى المحتوى",
@@ -2077,7 +2185,16 @@
   "me3T": "انظر عبر المجهر",
   "me3P": "اختر ما على منصته و«الشيئية». ولا يُظهر إلا التفاصيل التي تميّزها تلك الشيئية فعلًا.",
   "me4T": "امزج المحاليل",
-  "me4P": "اسكب محلولًا على آخر في خلية القياس وأضف كاشفًا لونيًا. عندما تتساوى القاعدة مع الحمض يتغير اللون."
+  "me4P": "اسكب محلولًا على آخر في خلية القياس وأضف كاشفًا لونيًا. عندما تتساوى القاعدة مع الحمض يتغير اللون.",
+  "f12t": "Nova، الذكاء الاصطناعي الذي يعرف تجربتك",
+  "f12p": "اسأل عن قطعة أو عن التجربة كلها. ترى Nova القيم مباشرة، وتشرح، وتراجع ما صنعته، وتبني أو تغيّر لك، بمفتاح الذكاء الاصطناعي الخاص بك.",
+  "tutNova": "Nova",
+  "no1T": "أضف مفتاحك",
+  "no1P": "في الإعدادات ← الذكاء الاصطناعي، اختر مزودًا والصق مفتاح API الخاص بك. يبقى في متصفحك.",
+  "no2T": "اسأل عن التجربة",
+  "no3T": "اسأل عن قطعة",
+  "no3P": "حدد قطعًا واضغط على الشرارة في الشريط: تكون إجابة Nova عنها وحدها.",
+  "no2P": "القائمة ← «Nova» (أو Ctrl + B) تفتح Nova بجانب اللوح. اسأل كيف تعمل التجربة، أو لماذا لا تعمل، أو ماذا تبني: ترى Nova القيم مباشرة ويمكنها البناء والتغيير لك."
  },
  "hi": {
   "skip": "सामग्री पर जाएँ",
@@ -2237,6 +2354,15 @@
   "me3T": "सूक्ष्मदर्शी से देखें",
   "me3P": "उसकी मेज़ पर क्या हो और “अभिदृश्यक” चुनें। वह केवल वही बारीकी दिखाता है जिसे वह अभिदृश्यक सच में अलग कर सकता है।",
   "me4T": "घोल मिलाएँ",
-  "me4P": "क्यूवेट में एक घोल दूसरे में डालें और सूचक मिलाएँ। जब क्षार अम्ल के बराबर हो जाता है, रंग बदल जाता है।"
+  "me4P": "क्यूवेट में एक घोल दूसरे में डालें और सूचक मिलाएँ। जब क्षार अम्ल के बराबर हो जाता है, रंग बदल जाता है।",
+  "f12t": "Nova, वह AI जो आपका दृश्य जानती है",
+  "f12p": "किसी पुर्ज़े या पूरे दृश्य के बारे में पूछिए। Nova लाइव मान देखती है, समझाती है, आपकी बनाई चीज़ परखती है, और आपके लिए चीज़ें बनाती या बदलती है, आपकी अपनी AI कुंजी से।",
+  "tutNova": "Nova",
+  "no1T": "अपनी कुंजी जोड़ें",
+  "no1P": "सेटिंग्स → AI में कोई प्रदाता चुनें और अपनी API कुंजी चिपकाएँ। यह आपके ब्राउज़र में ही रहती है।",
+  "no2T": "दृश्य के बारे में पूछें",
+  "no3T": "किसी पुर्ज़े के बारे में पूछें",
+  "no3P": "पुर्ज़े चुनें और बार में चमक वाला बटन दबाएँ: Nova का जवाब सिर्फ़ उन्हीं के बारे में होगा।",
+  "no2P": "मेनू → “Nova” (या Ctrl + B) बोर्ड के पास Nova खोलता है। पूछिए कि दृश्य कैसे काम करता है, क्यों नहीं करता, या क्या बनाना है: Nova लाइव मान देखती है और आपके लिए बना और बदल सकती है।"
  }
 }

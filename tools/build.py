@@ -33,7 +33,7 @@ for lang, extra in json.loads((ROOT / 'content' / 'strings-pages.json').read_tex
 SITE = json.loads((ROOT / 'content' / 'site.json').read_text(encoding='utf-8'))
 LANGS = SITE['langs']                       # [code, own name, English name]
 PAGES = ['', 'features/', 'tutorials/', 'support/', 'privacy/']
-PRIVACY_SECTIONS = [1, 2, 5, 6, 7, 8]        # pv1t/pv1p … in strings-pages.json (numbered as on the sister sites)
+PRIVACY_SECTIONS = [1, 2, 4, 5, 6, 7, 8]        # pv1t/pv1p … in strings-pages.json (numbered as on the sister sites)
 PARA = '\n\n'                               # between paragraphs in a text
 
 e = lambda s: html.escape(s, quote=True)
@@ -180,8 +180,10 @@ CARD_ICONS = [
     '<path class="ink" d="M24 9l15 27H9z" stroke-width="3.5"/><path d="M3 27l13-4" stroke="#8e8e93" stroke-width="3.5"/><path d="M32 23l13 1" stroke="#ff3b30" stroke-width="3"/><path d="M33 26l12 4" stroke="#34c759" stroke-width="3"/><path d="M35 29l10 7" stroke="#1a6bff" stroke-width="3"/>',
     # Measuring: a cuvette of solution and the line through its readings
     '<path d="M7 24h12v14a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#af52de" fill-opacity="0.3"/><path class="ink" d="M5 9h16M7 9v29a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9" stroke-width="3.5"/><path d="M27 37l16-22" stroke="#1a6bff" stroke-width="3"/><circle cx="30" cy="33" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="35.5" cy="25" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="41" cy="18" r="2.5" fill="#ff9500" stroke="#ff9500"/>',
+    # Nova: a sparkle beside a node
+    '<path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="24" cy="24" r="3.5" stroke-width="3"/>',
 ]
-CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 6, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 6, 12, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):

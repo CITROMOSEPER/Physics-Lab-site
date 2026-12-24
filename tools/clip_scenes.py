@@ -386,6 +386,29 @@ def _(c):
         c.tap(c.el(row('Its volume')), 600, after=150); c.key('Control+a'); c.type(v); c.key('Enter'); c.wait(1500)
 
 
+# ---- Nova -------------------------------------------------------------------------------------------
+@clip('nv-key', "await H.example('Crank and piston', { graph: false });\nH.A().openSettings(); await H.sleep(500); H.$('#ai-group').scrollIntoView({ block: 'center' }); await H.sleep(300);\n")
+def _(c):
+    c.tap('#ai-provider [data-value="anthropic"]', 700, after=700)
+    c.tap('#ai-provider [data-value="openai"]', 600, after=700)
+    c.tap('#ai-provider [data-value="gemini"]', 600, after=700)
+    c.tap('#ai-key', 600, after=1200)
+
+
+@clip('nv-open', "await H.example('Crank and piston', { panel: false, graph: false });\n")
+def _(c):
+    c.menu('nova')
+    c.wait(1200)
+    c.move(c.el("document.querySelector('.nv-chip')"), 700); c.wait(700)
+    c.move(c.el("document.querySelectorAll('.nv-chip')[1]"), 500); c.wait(1200)
+
+
+@clip('nv-ask', "await H.example('Crank and piston', { panel: false, graph: false });\n")
+def _(c):
+    c.tap(c.part('bar:1'), 700, after=600)
+    c.tap('#sel-ai', 700, after=2200)
+
+
 # ---- Groups and stickers ----------------------------------------------------------------------------
 CART = "[H.line('ground', -9, 5, 9, 5), H.part('block', -3, 3, { w: 0.5, h: 0.14, color: 'Blue' }, { id: 'cart' }), H.part('wheel', -4.6, 4.2, { r: 0.08, color: 'Orange' }), H.part('wheel', -1.4, 4.2, { r: 0.08, color: 'Orange' }), H.part('pin', -4.6, 3.5), H.part('pin', -1.4, 3.5)]"
 
