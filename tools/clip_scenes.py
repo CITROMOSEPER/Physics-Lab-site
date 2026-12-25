@@ -380,45 +380,106 @@ def _(c):
 
 
 # ---- Rockets ----------------------------------------------------------------------------------------
-SHOP = "await H.example('Fly it yourself', { panel: false, graph: false }); H.A().flight.workshop(H.A().scene.components.find((c) => c.type === 'rocket')); await H.sleep(500); H.quiet();\n"
+FLY = "await H.example('Fly it yourself', { panel: false, graph: false }); H.quiet();\n"
+SHOP = FLY + "H.A().flight.workshop(H.A().scene.components.find((c) => c.type === 'rocket')); await H.sleep(500); H.quiet();\n"
+# (a flight that is already so many seconds old: the world runs ahead before the clip begins)
+AHEAD = "const ahead = (T, d = 1, until = () => false) => { const w = H.A().world; w.budget = 1e4; w.paced = false; const end = w.t + T; while (w.t < end && !until(w)) w.advance(d); w.budget = 0; }, zoomed = (z) => { const f = H.A().flight; f.want = f.z = z; };\n"
 
 
-@clip('ro-build', SHOP)
+def spot(c, k, end=1, dy=0):
+    """A place on the drawing board: the top (1) or the bottom (2) of the lowest part of a kind."""
+    x, y = c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(), f = app.flight, q = f.spots.filter((s) => f.items[s[0]].k === '" + k + "').sort((a, b) => b[2] - a[2])[0]; return [r.left + f.fitted_().x, r.top + q[" + str(end) + "]]")
+    return x, y + dy
+
+
+def shelf(c, tab, kind, nth=0):
+    """A part on its shelf, brought into sight."""
+    c.tap(f'#ws-tabs [data-k="{tab}"]', 420, after=520)
+    x, y = c.js(f"const b = document.querySelectorAll('.ws-part[data-k={kind}]')[{nth}], l = document.querySelector('#ws-parts'), r = b.getBoundingClientRect(), q = l.getBoundingClientRect(); if (r.bottom > q.bottom - 4) l.scrollTop += r.bottom - q.bottom + 10; const s = b.getBoundingClientRect(); return [s.left + s.width / 2, s.top + s.height / 2]")
+    return x, y
+
+
+@clip('ws-door', FLY)
 def _(c):
-    def spot(k, end=1):
-        return c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(), f = app.flight, q = f.spots.filter((s) => f.items[s[0]].k === '" + k + "').sort((a, b) => b[2] - a[2])[0]; return [r.left + r.width / 2, r.top + q[" + str(end) + "]]")
-    c.tap(tuple(spot('tank', 2)[:1] + [spot('tank', 2)[1] - 60]), 700, after=900)
-    c.js("document.querySelector('.ws-part[data-k=boost]').scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(500)
-    p = spot('engine', 1); c.drag('.ws-part[data-k="boost"]', (p[0], p[1] - 4), 1300, after=1500)
-    c.wait(700)
+    c.wait(500); d = c.js('return app.flight.door'); p = (d[0] + d[2] / 2, d[1] + d[3] * 0.6)
+    c.move(p, 1000); c.wait(1100); c.dbl(p, 60, after=2600)
 
 
-@clip('ro-fly', "await H.example('Fly it yourself', { panel: false, graph: false }); H.quiet();\n")
+@clip('ws-build', SHOP + "H.A().flight.items = []; H.A().flight.sel = -1; H.A().flight.keep();\n")
 def _(c):
-    c.wait(300); c.tap('#flight-hud .fh-stage', 800, after=3600)
+    r = c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top, r.height]")
+    for tab, kind, nth, k in (('Command', 'capsule', 0, 0.6), ('Tanks', 'tank', 2, 0.97), ('Rocket engines', 'engine', 1, 0.98), ('Boosters', 'boost', 0, 0.98), ('Stages and landing', 'chute', 0, 0.03)):
+        p = shelf(c, tab, kind, nth); c.drag(p, (r[0], r[1] + r[2] * k), 850, after=450)
+    c.wait(500); c.tap('#ws-fly', 700, after=1500); c.key('Space'); c.wait(2300)
+
+
+@clip('ws-size', SHOP)
+def _(c):
+    c.tap(spot(c, 'tank', 1, 90), 700, after=500)
+    for k in ('l', 'd'):
+        g = c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(), g = app.flight.grips.find((q) => q.k === '" + k + "'); return [r.left + g.x, r.top + g.y]")
+        wider = c.js('return app.flight.fitted_().s * 0.85')
+        c.drag(tuple(g), (g[0] + wider, g[1]) if k == 'd' else (g[0], g[1] + 75), 1100, after=600)
+    c.tap(c.text('#ws-values .dd', 'White'), 600, after=350); c.tap(c.text('#pick-menu .mi', 'Orange foam'), 500, after=700)
+    x, y = spot(c, 'fins', 1, 8); c.js('app.flight.sel = -1; app.flight.refresh()'); c.move((x + 4, y - 60), 400); s = c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(), f = app.flight, q = f.spots.find((s) => f.items[s[0]].k === 'capsule'); return [r.left + (q[3] + q[4]) / 2, r.top + (q[1] + q[2]) / 2]")
+    c.drag(tuple(s), (s[0] + 150, s[1] + 70), 900, after=900); c.tap('#ws-tools [data-t="undo"]', 600, after=1000)
+
+
+@clip('ro-fly', FLY)
+def _(c):
+    c.wait(300); c.tap('#flight-hud .fh-stage', 800, after=3300)
     c.move('#flight-hud [data-turn="-1"]', 500); c.page.mouse.down(); c.wait(650); c.page.mouse.up(); c.wait(2600)
 
 
-@clip('ro-stage', "await H.example('Into orbit', { panel: false, graph: false }); { const a = H.A(), w = a.world; w.budget = 1e4; w.paced = false; while (!w.shedding.length && w.t < 400) { const c0 = w.els.get('r').veh.st[0]; if (c0.fuel / c0.cap < 0.03) break; w.advance(0.5); } w.budget = 0; a.scene.settings.rate = 1; a.flight.want = a.flight.z = 4.2; a.updateSpeedTitle(); } H.quiet(); H.A().setRunning(true);\n")
+@clip('ro-deck', FLY + AHEAD + "{ const a = H.A(), e = a.world.els.get('r'); a.world.stage(e); ahead(30); e.th -= 0.35; e.hold = 'f'; ahead(28); zoomed(0.012); } H.A().setRunning(true);\n")
+def _(c):
+    c.wait(900); c.tap('#flight-hud [data-act="cut"]', 700, after=900); c.tap('.fd-modes [data-hold="b"]', 600, after=1300); c.tap('.fd-modes [data-hold="f"]', 500, after=900); c.tap('#flight-hud [data-act="full"]', 600, after=900)
+    c.tap('#btn-flight', 700, after=1300); c.tap('#btn-flight', 300, after=900)
+
+
+@clip('ro-stage', "await H.example('Into orbit', { panel: false, graph: false });\n" + AHEAD + "{ const a = H.A(); ahead(400, 0.5, (w) => w.shedding.length || (({ fuel, cap }) => fuel / cap < 0.03)(w.els.get('r').veh.st[0])); a.scene.settings.rate = 1; zoomed(3.4); a.updateSpeedTitle(); } H.quiet(); H.A().setRunning(true);\n")
 def _(c):
     c.page.wait_for_function("() => app.world.shedding.length", timeout=15000)
     c.wait(1500); c.tap('.fh-watch .dd', 700, after=500); c.tap(c.text('#pick-menu .mi', 'Stage 1'), 500, after=2200)
     c.tap('.fh-watch .dd', 500, after=450); c.tap(c.text('#pick-menu .mi', 'The rocket'), 500, after=1500)
 
 
-@clip('ro-map', quality=58, fps=11, setup="await H.example('Into orbit', { panel: false, graph: false }); { const a = H.A(), w = a.world; w.budget = 1e4; w.paced = false; while (w.t < 330) w.advance(1); w.budget = 0; a.flight.want = a.flight.z = 1; } H.quiet(); H.A().setRunning(true);\n")
+@clip('ro-fairing', "await H.example('Into orbit', { panel: false, graph: false }); { const a = H.A(), c = a.scene.components.find((q) => q.type === 'rocket'); c.props.which = 'explorer'; c.props.h = 300; c.props.color = 'Teal'; a.commit(); a.resetSim(); a.flight.open(c.id); }\n" + AHEAD + "{ const a = H.A(); ahead(400, 0.5, (w) => w.els.get('r').see?.h > 85.5e3); a.scene.settings.rate = 1; zoomed(6.2); a.updateSpeedTitle(); } H.quiet(); H.A().flight.toggleDeck(false); H.A().setRunning(true);\n")
 def _(c):
-    c.move((512, 280), 500)
+    c.page.wait_for_function("() => app.world.shedding.some((o) => o.of?.shell)", timeout=20000); c.move((760, 520), 300); c.wait(2600); c.wheel(0, 260); c.wait(2200)
+
+
+@clip('ro-map', quality=58, fps=11, setup="await H.example('Into orbit', { panel: false, graph: false });\n" + AHEAD + "ahead(330); zoomed(1); H.quiet(); H.A().setRunning(true);\n")
+def _(c):
+    c.move((512, 250), 500)
     for _i in range(60):
         if not c.js('return app.flight.on'): break
-        c.wheel(0, 200); c.wait(60)
+        c.wheel(0, 160); c.wait(70)
     c.wait(2200); c.move(c.part('rocket:1'), 700)
     for _i in range(60):
         if c.js('return app.flight.on'): break
         c.wheel(0, -200); c.wait(60)
-    for _i in range(18):
-        c.wheel(0, -200); c.wait(60)
-    c.wait(1500)
+    for _i in range(40):
+        if c.js('return app.flight.want * app.flight.size(app.flight.el)[0] > 170'): break
+        c.wheel(0, -160); c.wait(70)
+    c.wait(1900)
+
+
+@clip('ro-land', "await H.example('Down onto the Moon', { panel: false, graph: false });\n" + AHEAD + "ahead(3000, 0.5, (w) => w.els.get('r').see?.h < 95); H.A().scene.settings.rate = 2; H.A().updateSpeedTitle(); zoomed(17); H.quiet(); H.A().setRunning(true);\n")
+def _(c):
+    c.move((300, 180), 300); c.page.wait_for_function("() => app.world.els.get('r').landed", timeout=40000); c.wait(2400); c.move('#flight-report [data-r="again"]', 700); c.wait(1500)
+
+
+@clip('sp-near', "await H.example('A satellite that stands still', { panel: false, graph: false, run: true }); H.quiet(); await H.sleep(600);\n", quality=58, fps=11)
+def _(c):
+    c.move(c.part('craft:1'), 800)
+    for _i in range(60):
+        if c.js('return app.flight.on'): break
+        c.wheel(0, -200); c.wait(70)
+    for _i in range(40):
+        if c.js('return app.flight.want * 7 > 150'): break
+        c.wheel(0, -160); c.wait(70)
+    c.wait(2600)
 
 
 # ---- Heat and engines -------------------------------------------------------------------------------

@@ -267,8 +267,30 @@
      "sp-follow"
     ],
     [
+     "sp4",
+     "sp-near"
+    ],
+    [
      "sp3",
      "sp-along"
+    ]
+   ],
+   "teaser": "sp-near"
+  },
+  {
+   "key": "tutShop",
+   "steps": [
+    [
+     "ws1",
+     "ws-door"
+    ],
+    [
+     "ws2",
+     "ws-build"
+    ],
+    [
+     "ws3",
+     "ws-size"
     ]
    ]
   },
@@ -276,20 +298,28 @@
    "key": "tutRocket",
    "steps": [
     [
-     "ro1",
-     "ro-build"
-    ],
-    [
      "ro2",
      "ro-fly"
+    ],
+    [
+     "ro5",
+     "ro-deck"
     ],
     [
      "ro3",
      "ro-stage"
     ],
     [
+     "ro6",
+     "ro-fairing"
+    ],
+    [
      "ro4",
      "ro-map"
+    ],
+    [
+     "ro7",
+     "ro-land"
     ]
    ],
    "teaser": "ro-fly"
@@ -413,8 +443,40 @@
   "tutLoads",
   "tutOptics",
   "tutMeasure",
-  "tutRocket",
+  "tutSpace",
   "tutHeat",
   "tutFields"
+ ],
+ "showcase": [
+  [
+   "ws2",
+   "ws-build",
+   "tutShop"
+  ],
+  [
+   "ro2",
+   "ro-fly",
+   "tutRocket"
+  ],
+  [
+   "ro6",
+   "ro-fairing",
+   "tutRocket"
+  ],
+  [
+   "ro5",
+   "ro-deck",
+   "tutRocket"
+  ],
+  [
+   "ro4",
+   "ro-map",
+   "tutRocket"
+  ],
+  [
+   "ro7",
+   "ro-land",
+   "tutRocket"
+  ]
  ]
 }

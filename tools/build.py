@@ -220,6 +220,23 @@ def support_box(T, heading='h2'):
       </div>'''
 
 
+def showcase(T, here):
+    """Rockets, with the clips themselves: the first one large, the others around it."""
+    items = ''.join(
+        f'<a class="show{" big" if i == 0 else ""}" href="{here}tutorials/#{tab}"><img data-shot="{shot}" src="{{ROOT}}img/shots/{shot}-light.webp" alt="" width="1536" height="960" loading="lazy">'
+        f'<span class="cap"><b>{T(k + "T")}</b><span>{T(k + "P")}</span></span></a>' for i, (k, shot, tab) in enumerate(SITE['showcase']))
+    return f'''<section class="block rockets" id="rockets">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">{T('rkTitle')}</h2>
+        <p>{T('rkLead')}</p>
+      </div>
+      <div class="shows">{items}</div>
+      <a class="btn btn-primary" href="{APP}"><span>{T('ctaStart')}</span> {ARROW}</a>
+    </div>
+  </section>'''
+
+
 def home_body(lang, T, here):
     teasers = ''.join(
         f'<a class="teaser" href="{here}tutorials/#{tu["key"]}"><img data-shot="{tu.get("teaser") or tu["steps"][0][1]}" src="{{ROOT}}img/shots/{tu.get("teaser") or tu["steps"][0][1]}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(tu["key"])}</span></a>'
@@ -248,6 +265,8 @@ def home_body(lang, T, here):
       <span>{T('fact1')}</span><span>{T('fact2')}</span><span>{T('fact3')}</span><span>{T('fact4')}</span><span>{T('fact5')}</span>
     </div>
   </section>
+
+  {showcase(T, here)}
 
   <section class="block">
     <div class="wrap">

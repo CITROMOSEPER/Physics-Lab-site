@@ -312,6 +312,24 @@ footer.bottom .links a:hover { color: var(--accent); }
 a.more { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; text-decoration: none; padding: 8px 0; }
 a.more svg { width: 18px; height: 18px; }
 [dir="rtl"] a.more svg { transform: scaleX(-1); }
+/* Rockets: a night sky in both themes, the clips on it */
+.rockets { background: #0b0f1c radial-gradient(rgba(255, 255, 255, 0.5) 0.8px, transparent 1.2px) 0 0 / 71px 83px; background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.8px, transparent 1.2px), radial-gradient(rgba(160, 190, 255, 0.45) 1px, transparent 1.5px), radial-gradient(120% 70% at 50% 108%, #2c5f9e, transparent 62%); background-size: 71px 83px, 127px 109px, 100% 100%; background-position: 0 0, 33px 41px, 0 0; border-bottom: 1px solid var(--line); color: #fff; }
+.block.rockets .wrap { padding-top: 88px; padding-bottom: 88px; }
+.rockets .section-head p { color: rgba(255, 255, 255, 0.78); }
+.rockets .btn { align-self: center; }
+.shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.show { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #1a2136; border: 1px solid rgba(255, 255, 255, 0.14); color: #fff; text-decoration: none; transition: transform 200ms ease, border-color 200ms ease; }
+.show:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.4); }
+.show.big { grid-column: span 2; grid-row: span 2; }
+.show img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.show .cap { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; }
+.show b { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; }
+.show .cap span { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
+.show.big b { font-size: 28px; } .show.big .cap { padding: 26px 28px; gap: 10px; margin: auto 0; } .show.big .cap span { font-size: 18px; }
+@media (max-width: 960px) { .shows { grid-template-columns: repeat(2, minmax(0, 1fr)); } .show.big { grid-row: auto; } }
+@media (min-width: 601px) and (max-width: 960px) { .show:last-child { grid-column: span 2; } }
+@media (max-width: 600px) { .shows { grid-template-columns: minmax(0, 1fr); } .show.big { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { .show, .show:hover { transition: none; transform: none; } }
 .teasers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .teaser { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--ink); }
 .teaser img { width: 100%; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); aspect-ratio: 16 / 10; object-fit: cover; transition: transform 200ms ease; }
