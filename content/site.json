@@ -288,7 +288,14 @@
      "ws2",
      "ws-build"
     ],
-    ["ws3", "ws-size"], ["ws4", "ws-stages"]
+    [
+     "ws3",
+     "ws-size"
+    ],
+    [
+     "ws4",
+     "ws-stages"
+    ]
    ]
   },
   {
@@ -314,8 +321,37 @@
      "ro4",
      "ro-map"
     ],
-    ["ro7", "ro-land"], ["ro8", "ro-dock"], ["ro9", "ro-burn"]],
+    [
+     "ro7",
+     "ro-land"
+    ],
+    [
+     "ro8",
+     "ro-dock"
+    ],
+    [
+     "ro9",
+     "ro-burn"
+    ]
+   ],
    "teaser": "ro-fly"
+  },
+  {
+   "key": "tutStation",
+   "steps": [
+    [
+     "gs1",
+     "ro-plan"
+    ],
+    [
+     "gs2",
+     "ro-more"
+    ],
+    [
+     "gs3",
+     "ro-rewind"
+    ]
+   ]
   },
   {
    "key": "tutHeat",
@@ -451,12 +487,20 @@
    "ro-fly",
    "tutRocket"
   ],
-  ["ro8", "ro-dock", "tutRocket"],
-  ["ro9", "ro-burn", "tutRocket"],
   [
-   "ro4",
-   "ro-map",
+   "ro8",
+   "ro-dock",
    "tutRocket"
+  ],
+  [
+   "ro9",
+   "ro-burn",
+   "tutRocket"
+  ],
+  [
+   "gs2",
+   "ro-more",
+   "tutStation"
   ],
   [
    "ro7",

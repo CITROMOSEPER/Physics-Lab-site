@@ -468,7 +468,7 @@ def _(c):
     for _i in range(60):
         if c.js('return app.flight.on'): break
         c.wheel(0, -200); c.wait(60)
-    for _i in range(40):
+    for _i in range(90):
         if c.js('return app.flight.want * app.flight.size(app.flight.el)[0] > 170'): break
         c.wheel(0, -160); c.wait(70)
     c.wait(1900)
@@ -681,4 +681,26 @@ def _(c):
 
 @clip('ro-burn', "await H.example('Home without a heat shield', { panel: false, graph: false });\n" + AHEAD + "ahead(3000, 1, (w) => w.t > 1640); H.A().scene.settings.rate = 10; H.A().updateSpeedTitle(); zoomed(26); H.quiet(); H.A().setRunning(true);\n")
 def _(c):
-    c.move((760, 150), 300); c.page.wait_for_function("() => app.world.els.get('r').down || !app.world.els.get('r').veh.ctrl", timeout=40000); c.wait(3200)
+    c.move((620, 345), 300); c.page.wait_for_function("() => app.world.els.get('r').down || !app.world.els.get('r').veh.ctrl", timeout=40000); c.wait(3200)
+
+
+# (time that passes as in the app, with the marks one can go back to)
+KEPT = "const along = (T) => { const a = H.A(), w = a.world; w.budget = 1e4; w.paced = false; const end = w.t + T; while (w.t < end) { w.advance(Math.min(2, end - w.t + 1e-3)); a.keepTime(); } w.budget = 0; };\n"
+
+
+@clip('ro-plan', "await H.example('Plan it yourself', { panel: false, graph: false }); H.quiet();\n")
+def _(c):
+    c.wait(500); c.tap('[data-ft="plan"]', 800, after=1700); c.tap('.fd-target [data-to]', 700, after=600)
+    c.page.wait_for_function("() => app.world.one('r').F > 0", timeout=40000); c.wait(2600)
+
+
+@clip('ro-more', "await H.example('Build a space station', { panel: false, graph: false });\n" + AHEAD + "{ const a = H.A(); ahead(9000, 20, (w) => w.els.get('r').docked || w.els.get('station').docked); a.setRunning(false); a.scene.settings.rate = 2; a.updateSpeedTitle(); zoomed(11); } H.quiet();\n")
+def _(c):
+    c.wait(1300); c.tap('#flight-chip [data-new]', 800, after=1500); c.tap('#ws-fly', 800, after=1100); c.tap('#btn-run', 700, after=3600)
+
+
+@clip('ro-rewind', "await H.example('Into orbit', { panel: false, graph: false });\n" + KEPT + "{ const a = H.A(), f = a.flight; a.setRunning(false); along(620); for (const T of [190, 0]) { f.another(); a.closeSheet('#workshop'); if (T) along(T); } f.open(a.flights[1].id); f.want = f.z = 3.2; a.setRunning(false); a.scene.settings.rate = 3; a.updateSpeedTitle(); } H.quiet();\n")
+def _(c):
+    c.wait(500); c.tap('#btn-reset', 800, after=1300); c.move(c.text('#rw-list .mi', 'To the last event'), 600); c.wait(600)
+    p = c.js("const r = document.querySelector('#rw-track').getBoundingClientRect(); return [r.left + r.width * 0.55, r.top + r.height / 2, r.width]"); c.drag((p[0], p[1]), (p[0] - p[2] * 0.4, p[1]), 1300, after=700)
+    c.tap(c.text('#rw-list .mi', 'To the last launch'), 800, after=1000); c.tap('#btn-run', 700, after=3000)
