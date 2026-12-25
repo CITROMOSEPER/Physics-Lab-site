@@ -288,10 +288,7 @@
      "ws2",
      "ws-build"
     ],
-    [
-     "ws3",
-     "ws-size"
-    ]
+    ["ws3", "ws-size"], ["ws4", "ws-stages"]
    ]
   },
   {
@@ -317,11 +314,7 @@
      "ro4",
      "ro-map"
     ],
-    [
-     "ro7",
-     "ro-land"
-    ]
-   ],
+    ["ro7", "ro-land"], ["ro8", "ro-dock"], ["ro9", "ro-burn"]],
    "teaser": "ro-fly"
   },
   {
@@ -458,16 +451,8 @@
    "ro-fly",
    "tutRocket"
   ],
-  [
-   "ro6",
-   "ro-fairing",
-   "tutRocket"
-  ],
-  [
-   "ro5",
-   "ro-deck",
-   "tutRocket"
-  ],
+  ["ro8", "ro-dock", "tutRocket"],
+  ["ro9", "ro-burn", "tutRocket"],
   [
    "ro4",
    "ro-map",
