@@ -1,6 +1,6 @@
 # Physics Lab site
 
-The landing page for [Physics Lab](https://github.com/CITROMOSEPER/Physics-Lab), the free physics sandbox (mechanics and optics) that runs in your browser. The app itself lives at **https://citromoseper.github.io/Physics-Lab/**; this repository is only the page that introduces it, published at **https://citromoseper.github.io/Physics-Lab-site/**. It is kept separate, so an installed copy of the app always opens on the board, never on this page.
+The landing page for [Physics Lab](https://github.com/CITROMOSEPER/Physics-Lab), the free physics sandbox (mechanics, optics, space, thermodynamics and fields) that runs in your browser. The app itself lives at **https://citromoseper.github.io/Physics-Lab/**; this repository is only the page that introduces it, published at **https://citromoseper.github.io/Physics-Lab-site/**. It is kept separate, so an installed copy of the app always opens on the board, never on this page.
 
 It looks and works like the [Whiteboard](https://citromoseper.github.io/Whiteboard-site/) and [Circuit Lab](https://citromoseper.github.io/Circuit-Lab-site/) sites: the same generator, styles, script and fonts. A plain static site: no trackers, nothing loaded from other servers. Every page exists in each of the app's 14 languages as real HTML, so search engines can read all of them.
 

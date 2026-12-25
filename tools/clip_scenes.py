@@ -356,6 +356,106 @@ def _(c):
         c.tap(c.el(row(lab)), 600, after=150); c.key('Control+a'); c.type(v); c.key('Enter'); c.wait(1400)
 
 
+# ---- Space ------------------------------------------------------------------------------------------
+@clip('sp-orbit', "await H.custom('Up to a higher orbit', [H.part('planet', 0, 0), H.part('craft', 7.2, 0, {}, { name: 'K1' })], { kind: 'space', panel: true, graph: false, settings: { unit: 1e6, rate: 1800 } });\nawait H.fly([-34, -26, 16, 26], 0); await H.select('K1'); CLIP.text('#insp button', 'Transfer to a height').scrollIntoView({ block: 'center' }); await H.sleep(300);\n")
+def _(c):
+    c.wait(300); c.tap(c.text('#insp button', 'Transfer to a height'), 700, after=600)
+    c.key('Control+a'); c.type('20000'); c.wait(250); c.key('Enter'); c.wait(1400)
+    c.tap('#btn-run', 800, after=300); c.wait(6500)
+
+
+@clip('sp-along', "await H.example('Lagrange points', { run: true, panel: false }); await H.frame(); await H.sleep(1500);\n")
+def _(c):
+    c.wait(2300); c.tap('#view-chip button:last-child', 700, after=400); c.wait(3600)
+    c.tap('#view-chip button:first-child', 600, after=400); c.wait(1800)
+
+
+@clip('sp-follow', "await H.example('To the Moon', { run: false, panel: false, graph: false }); H.A().track(H.A().scene.settings.follow, false); await H.frame(); H.quiet();\n")
+def _(c):
+    c.tap(c.part('craft:1'), 700, after=600); c.tap('#sel-follow', 700, after=500); c.key('Escape')
+    c.move(c.part('craft:1'), 500)
+    for _i in range(5):
+        c.wheel(0, -200); c.wait(110)
+    c.tap('#btn-run', 700, after=200); c.wait(6500)
+
+
+# ---- Rockets ----------------------------------------------------------------------------------------
+SHOP = "await H.example('Fly it yourself', { panel: false, graph: false }); H.A().flight.workshop(H.A().scene.components.find((c) => c.type === 'rocket')); await H.sleep(500); H.quiet();\n"
+
+
+@clip('ro-build', SHOP)
+def _(c):
+    def spot(k, end=1):
+        return c.js("const r = document.querySelector('#ws-canvas').getBoundingClientRect(), f = app.flight, q = f.spots.filter((s) => f.items[s[0]].k === '" + k + "').sort((a, b) => b[2] - a[2])[0]; return [r.left + r.width / 2, r.top + q[" + str(end) + "]]")
+    c.tap(tuple(spot('tank', 2)[:1] + [spot('tank', 2)[1] - 60]), 700, after=900)
+    c.js("document.querySelector('.ws-part[data-k=boost]').scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(500)
+    p = spot('engine', 1); c.drag('.ws-part[data-k="boost"]', (p[0], p[1] - 4), 1300, after=1500)
+    c.wait(700)
+
+
+@clip('ro-fly', "await H.example('Fly it yourself', { panel: false, graph: false }); H.quiet();\n")
+def _(c):
+    c.wait(300); c.tap('#flight-hud .fh-stage', 800, after=3600)
+    c.move('#flight-hud [data-turn="-1"]', 500); c.page.mouse.down(); c.wait(650); c.page.mouse.up(); c.wait(2600)
+
+
+@clip('ro-stage', "await H.example('Into orbit', { panel: false, graph: false }); { const a = H.A(), w = a.world; w.budget = 1e4; w.paced = false; while (!w.shedding.length && w.t < 400) { const c0 = w.els.get('r').veh.st[0]; if (c0.fuel / c0.cap < 0.03) break; w.advance(0.5); } w.budget = 0; a.scene.settings.rate = 1; a.flight.want = a.flight.z = 4.2; a.updateSpeedTitle(); } H.quiet(); H.A().setRunning(true);\n")
+def _(c):
+    c.page.wait_for_function("() => app.world.shedding.length", timeout=15000)
+    c.wait(1500); c.tap('.fh-watch .dd', 700, after=500); c.tap(c.text('#pick-menu .mi', 'Stage 1'), 500, after=2200)
+    c.tap('.fh-watch .dd', 500, after=450); c.tap(c.text('#pick-menu .mi', 'The rocket'), 500, after=1500)
+
+
+@clip('ro-map', quality=58, fps=11, setup="await H.example('Into orbit', { panel: false, graph: false }); { const a = H.A(), w = a.world; w.budget = 1e4; w.paced = false; while (w.t < 330) w.advance(1); w.budget = 0; a.flight.want = a.flight.z = 1; } H.quiet(); H.A().setRunning(true);\n")
+def _(c):
+    c.move((512, 280), 500)
+    for _i in range(60):
+        if not c.js('return app.flight.on'): break
+        c.wheel(0, 200); c.wait(60)
+    c.wait(2200); c.move(c.part('rocket:1'), 700)
+    for _i in range(60):
+        if c.js('return app.flight.on'): break
+        c.wheel(0, -200); c.wait(60)
+    for _i in range(18):
+        c.wheel(0, -200); c.wait(60)
+    c.wait(1500)
+
+
+# ---- Heat and engines -------------------------------------------------------------------------------
+@clip('he-engine', "await H.example('Petrol engine', { panel: false, graph: false }); await H.frame(); H.quiet();\n")
+def _(c):
+    c.tap('#btn-run', 700, after=300); c.move((512, 560), 500); c.wait(6500)
+
+
+@clip('he-mix', "await H.example('Hot and cold mix', { panel: false, graph: false }); await H.frame(); H.quiet();\n")
+def _(c):
+    c.wait(400); c.tap('#btn-run', 700, after=300); c.move((512, 560), 500); c.wait(6500)
+
+
+@clip('he-wall', "await H.example('One pane or two', { panel: false, graph: false }); await H.frame(); H.zoom(0.86); H.quiet();\n")
+def _(c):
+    c.wait(400); c.tap('#btn-run', 700, after=300); c.move((512, 560), 500); c.wait(6000)
+
+
+# ---- Fields and waves -------------------------------------------------------------------------------
+@clip('fi-charge', "await H.example('Two opposite charges', { panel: false }); await H.fly([-14, -9, 14, 9], 0); H.quiet();\n")
+def _(c):
+    a = c.part('charge:1'); c.move(a, 700); c.page.mouse.down(); c.wait(150)
+    for dx, dy in ((60, -110), (-60, 60), (90, 90)):
+        c._glide(a[0] + dx, a[1] + dy, 1100)
+    c.wait(100); c.page.mouse.up(); c.wait(1500)
+
+
+@clip('fi-beam', "await H.example('Cathode ray tube', { panel: false, graph: false, run: true }); await H.frame(); H.quiet();\n")
+def _(c):
+    c.wait(5000)
+
+
+@clip('fi-waves', "await H.example('Two sources', { panel: false, graph: false, run: true }); await H.fly([-20, -13, 20, 13], 0); H.quiet(); await H.sleep(2500);\n")
+def _(c):
+    c.wait(1500); a = c.part('wsource:1'); c.drag(a, (a[0], a[1] - 70), 1300, after=300); c.key('Escape'); c.wait(3500)
+
+
 # ---- Measurements and solutions ---------------------------------------------------------------------
 @clip('me-sheet', "await H.example('Magneto-optics: TGG crystal', { panel: false }); await H.frame();\n")
 def _(c):

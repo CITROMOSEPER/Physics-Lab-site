@@ -256,6 +256,79 @@
    ]
   },
   {
+   "key": "tutSpace",
+   "steps": [
+    [
+     "sp1",
+     "sp-orbit"
+    ],
+    [
+     "sp2",
+     "sp-follow"
+    ],
+    [
+     "sp3",
+     "sp-along"
+    ]
+   ]
+  },
+  {
+   "key": "tutRocket",
+   "steps": [
+    [
+     "ro1",
+     "ro-build"
+    ],
+    [
+     "ro2",
+     "ro-fly"
+    ],
+    [
+     "ro3",
+     "ro-stage"
+    ],
+    [
+     "ro4",
+     "ro-map"
+    ]
+   ],
+   "teaser": "ro-fly"
+  },
+  {
+   "key": "tutHeat",
+   "steps": [
+    [
+     "he1",
+     "he-engine"
+    ],
+    [
+     "he2",
+     "he-mix"
+    ],
+    [
+     "he3",
+     "he-wall"
+    ]
+   ]
+  },
+  {
+   "key": "tutFields",
+   "steps": [
+    [
+     "fi1",
+     "fi-charge"
+    ],
+    [
+     "fi2",
+     "fi-beam"
+    ],
+    [
+     "fi3",
+     "fi-waves"
+    ]
+   ]
+  },
+  {
    "key": "tutNova",
    "steps": [
     [
@@ -339,6 +412,9 @@
   "tutWater",
   "tutLoads",
   "tutOptics",
-  "tutMeasure"
+  "tutMeasure",
+  "tutRocket",
+  "tutHeat",
+  "tutFields"
  ]
 }

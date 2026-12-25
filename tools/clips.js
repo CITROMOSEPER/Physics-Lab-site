@@ -31,7 +31,7 @@ window.H = (() => {
     $('#toast').classList.remove('on');
   }
   const example = (name, o) => load(EXAMPLES.find((x) => x.name === name), o);
-  const custom = (name, components, o = {}) => load({ name, mode: o.mode, optics: o.optics, build: () => ({ ...(o.optics ? { kind: 'optics' } : {}), title: name, components, ...(o.settings ? { settings: o.settings } : {}), ...(o.traces ? { scope: { timeDiv: o.timeDiv || 0.5, traces: o.traces } } : {}) }) }, o);
+  const custom = (name, components, o = {}) => load({ name, mode: o.mode, optics: o.optics, ...(o.kind ? { of: o.kind } : {}), build: () => ({ ...(o.optics ? { kind: 'optics' } : o.kind ? { kind: o.kind } : {}), title: name, components, ...(o.settings ? { settings: o.settings } : {}), ...(o.traces ? { scope: { timeDiv: o.timeDiv || 0.5, traces: o.traces } } : {}) }) }, o);
   /* Zoom the view by k around the middle of the room the panels leave. */
   function zoom(k) {
     const ed = A().editor, ins = A().insets();

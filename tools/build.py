@@ -182,8 +182,14 @@ CARD_ICONS = [
     '<path d="M7 24h12v14a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#af52de" fill-opacity="0.3"/><path class="ink" d="M5 9h16M7 9v29a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9" stroke-width="3.5"/><path d="M27 37l16-22" stroke="#1a6bff" stroke-width="3"/><circle cx="30" cy="33" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="35.5" cy="25" r="2.5" fill="#ff9500" stroke="#ff9500"/><circle cx="41" cy="18" r="2.5" fill="#ff9500" stroke="#ff9500"/>',
     # Nova: a sparkle beside a node
     '<path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="24" cy="24" r="3.5" stroke-width="3"/>',
+    # Space and rockets: a rocket on its way round a planet
+    '<circle cx="14" cy="36" r="9" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><path d="M3 15q19-14 32 5t4 22" stroke="#8e8e93" stroke-width="2.5" stroke-dasharray="2 6"/><path class="ink" d="M29 24l3-13q5-6 11-6 0 6-6 11l-5 8z" stroke-width="3"/><path d="M29 19l-6 2M31 24l-4 7" stroke="#ff9500" stroke-width="3.5"/>',
+    # Heat and engines: a cylinder, its piston, and the heat into it
+    '<path class="ink" d="M10 6v26h22V6" stroke-width="3.5"/><path class="ink" d="M10 17h22M21 17V5" stroke-width="3.5"/><path d="M12 19h18v11H12z" fill="#ff9500" fill-opacity="0.3"/><path d="M14 44q-4-4 0-7M21 44q-4-4 0-7M28 44q-4-4 0-7" stroke="#ff3b30" stroke-width="3"/><path d="M40 12v18M36 26l4 5 4-5" stroke="#1a6bff" stroke-width="3"/>',
+    # Fields and waves: a magnet and its lines
+    '<path d="M24 14C10 0 0 14 6 24s12 12 18 10" stroke="#8e8e93" stroke-width="2.8"/><path d="M24 14c14-14 24 0 18 10s-12 12-18 10" stroke="#8e8e93" stroke-width="2.8"/><rect class="ink" x="19" y="13" width="10" height="22" rx="2" stroke-width="3.5"/><path d="M21 15h6v9h-6z" fill="#ff3b30"/><path d="M21 24h6v9h-6z" fill="#1a6bff"/>',
 ]
-CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 6, 12, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 13, 14, 15, 6, 12, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):
