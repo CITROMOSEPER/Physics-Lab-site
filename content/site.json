@@ -388,6 +388,40 @@
    ]
   },
   {
+   "key": "tutFluid",
+   "steps": [
+    [
+     "fl1",
+     "fl-join"
+    ],
+    [
+     "fl2",
+     "fl-press"
+    ],
+    [
+     "fl3",
+     "fl-label"
+    ],
+    [
+     "fl4",
+     "fl-relay"
+    ],
+    [
+     "fl5",
+     "fl-oil"
+    ],
+    [
+     "fl6",
+     "gc-build"
+    ],
+    [
+     "fl7",
+     "gc-run"
+    ]
+   ],
+   "teaser": "fl-relay"
+  },
+  {
    "key": "tutNova",
    "steps": [
     [
@@ -467,14 +501,14 @@
  ],
  "teasers": [
   "tutStart",
-  "tutGears",
   "tutWater",
   "tutLoads",
   "tutOptics",
   "tutMeasure",
   "tutSpace",
   "tutHeat",
-  "tutFields"
+  "tutFields",
+  "tutFluid"
  ],
  "showcase": [
   [

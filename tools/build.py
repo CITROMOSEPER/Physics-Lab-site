@@ -188,8 +188,12 @@ CARD_ICONS = [
     '<path class="ink" d="M10 6v26h22V6" stroke-width="3.5"/><path class="ink" d="M10 17h22M21 17V5" stroke-width="3.5"/><path d="M12 19h18v11H12z" fill="#ff9500" fill-opacity="0.3"/><path d="M14 44q-4-4 0-7M21 44q-4-4 0-7M28 44q-4-4 0-7" stroke="#ff3b30" stroke-width="3"/><path d="M40 12v18M36 26l4 5 4-5" stroke="#1a6bff" stroke-width="3"/>',
     # Fields and waves: a magnet and its lines
     '<path d="M24 14C10 0 0 14 6 24s12 12 18 10" stroke="#8e8e93" stroke-width="2.8"/><path d="M24 14c14-14 24 0 18 10s-12 12-18 10" stroke="#8e8e93" stroke-width="2.8"/><rect class="ink" x="19" y="13" width="10" height="22" rx="2" stroke-width="3.5"/><path d="M21 15h6v9h-6z" fill="#ff3b30"/><path d="M21 24h6v9h-6z" fill="#1a6bff"/>',
+    # Pneumatics and hydraulics: a cylinder pushed out, and its two pipes
+    '<path d="M6 13h17v14H6z" fill="#1a6bff" fill-opacity="0.35"/><rect class="ink" x="5" y="12" width="28" height="16" rx="1.5" stroke-width="3.5"/><path class="ink" d="M23 12v16M23 20h21M44 15v10" stroke-width="3.5"/><path d="M11 28v14" stroke="#1a6bff" stroke-width="3.5"/><path d="M7.5 36l3.5-4 3.5 4" stroke="#1a6bff" stroke-width="3"/><path d="M29 28v14" stroke="#8e8e93" stroke-width="3"/>',
+    # Relays and step charts: two steps, the transition between them, and an action
+    '<rect x="6" y="4" width="15" height="15" rx="2" fill="#34c759" fill-opacity="0.35" stroke="#34c759" stroke-width="3.5"/><path class="ink" d="M13.5 19v10M7.5 24h12" stroke-width="3.5"/><rect class="ink" x="6" y="29" width="15" height="15" rx="2" stroke-width="3.5"/><path d="M21 11.5h7" stroke="#8e8e93" stroke-width="3"/><rect x="28" y="6" width="15" height="11" rx="1.5" stroke="#ff9500" stroke-width="3.5"/>',
 ]
-CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 13, 14, 15, 6, 12, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 4, 2, 3, 5, 10, 11, 13, 14, 15, 16, 17, 6, 12, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):

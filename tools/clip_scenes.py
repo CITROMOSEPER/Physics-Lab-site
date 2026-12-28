@@ -526,6 +526,68 @@ def _(c):
     c.wait(1500); a = c.part('wsource:1'); c.drag(a, (a[0], a[1] - 70), 1300, after=300); c.key('Escape'); c.wait(3500)
 
 
+# ---- Pneumatics, hydraulics and step charts ---------------------------------------------------------
+CALM = "H.A().settings.tooltips = false; H.quiet();\n"                       # (nothing covers what moves)
+
+
+def port(c, name, n):
+    """A port of a part (fluidics) on the screen."""
+    return tuple(c.page.evaluate("([a, n]) => { const q = KINDS.fluid.portsOf(CLIP.part(a)).find((o) => o.n === n); return CLIP.world(q.x, q.y); }", [name, n]))
+
+
+def pick(c, label, name):
+    """A name chosen from the menu beside a value."""
+    c.tap(c.el(f"[...document.querySelectorAll('#insp .irow')].find((r) => r.offsetParent && r.dataset.key === {label!r}).querySelector('.combo > button')"), 650, after=450)
+    c.tap(c.el(f"[...document.querySelectorAll('#pick-menu .mi')].find((e) => e.textContent.trim() === {name!r})"), 500, after=600)
+
+
+@clip('fl-join', "await H.custom('Air', [H.part('cyl', 0, -8, {}, { name: 'A' }), H.part('v52', 0, 1, { l: 'button', r: 'spring' }, { name: '1V1' }), H.part('airsrc', 0, 6, {}, { name: '0Z1' })], { kind: 'fluid', panel: false, graph: false });\n" + view(-11, -11, 13, 8.5) + "H.A().toldEnds = true; " + CALM)
+def _(c):
+    for a, b in ((('0Z1', '1'), ('1V1', '1')), (('1V1', '4'), ('A', '1')), (('1V1', '2'), ('A', '2'))):
+        c.drag(port(c, *a), port(c, *b), 850, after=250)
+    c.js("H.A().editor.sel.clear(); H.A().selectionChanged();")
+    c.tap('#btn-run', 650, after=400)
+    c.move(c.at(-7, 1), 600); c.page.mouse.down(); c.wait(1300); c.page.mouse.up(); c.wait(1100)
+
+
+@clip('fl-press', "await H.example('How fast it goes', { panel: false, graph: false }); { const a = H.A(), v = CLIP.part('1V1'); v.props.l = 'button'; a.commit(); } " + view(-12, -16, 13, 9.5) + CALM + "H.A().setRunning(true); await H.sleep(700);\n")
+def _(c):
+    p = c.at(-7, 0)
+    c.move(p, 700); c.page.mouse.down(); c.wait(2300); c.page.mouse.up(); c.wait(200)
+    c.move(c.at(-9, 5), 500); c.wait(1500); c.tap(p, 600, after=2600)
+
+
+@clip('fl-label', "await H.example('To and fro', { panel: true, graph: false }); { const a = H.A(), k = CLIP.part('A'), v = CLIP.part('1S2'); k.props.marks = 'A0 0'; v.props.ml = 'A0'; a.commit(); } H.A().settings.tooltips = false; await H.fly([-34, -22, 23, 24], 0); await H.select('A'); H.$('#insp .labels').scrollIntoView({ block: 'center' }); H.quiet(); await H.sleep(300);\n")
+def _(c):
+    c.tap(c.el("CLIP.text('#insp .labels button', 'Add a label')"), 800, after=900)
+    c.tap(c.at(12, 9), 800, after=600)
+    pick(c, 'ml', 'A1'); c.wait(300)
+    c.tap('#btn-run', 700, after=300); c.tap(c.at(-18, 15), 800, after=4200)
+
+
+@clip('fl-relay', "await H.example('Relay that holds itself', { panel: false, graph: false, run: true }); await H.frame(); " + CALM)
+def _(c):
+    c.wait(300); c.tap(c.part('S1'), 800, after=1900); c.tap(c.part('S2'), 800, after=1700)
+
+
+@clip('fl-oil', "await H.example('Clamp first, then drill', { panel: false, graph: false, run: true }); await H.frame(); " + CALM)
+def _(c):
+    c.wait(300); p = c.at(-5.3, 5); c.tap(p, 800, after=300); c.move(c.at(8, 14), 600); c.wait(6300)
+
+
+@clip('gc-build', "await H.custom('A chart', [H.part('v52', 14, 12, { l: 'coil', yl: '1M1', r: 'spring' }, { name: '1V1' }), H.part('ebutton', 14, 0, {}, { name: 'S1' }), H.part('gstep', 0, 0, { first: true }, { name: '1' })], { kind: 'fluid', panel: true, graph: false }); H.A().setRunning(false); H.A().resetSim(); " + view(-19, -7, 23, 16) + "await H.select('1'); " + CALM)
+def _(c):
+    press = lambda t: c.tap(c.el(f"CLIP.text('#insp button', {t!r})"), 650, after=500)
+    press('Add the next step'); pick(c, 'cond', 'S1')
+    c.tap(c.part('2'), 650, after=350); press('Add an action'); pick(c, 'what', '1M1')
+    c.tap(c.part('2'), 550, after=350); press('Add the next step'); c.wait(1200)
+
+
+@clip('gc-run', "await H.example('Two things at once', { panel: false, graph: false, run: true }); await H.frame(); " + CALM)
+def _(c):
+    c.wait(400); c.tap(c.part('S1'), 800, after=2700); c.tap(c.part('S1'), 300, after=2900)
+
+
 # ---- Measurements and solutions ---------------------------------------------------------------------
 @clip('me-sheet', "await H.example('Magneto-optics: TGG crystal', { panel: false }); await H.frame();\n")
 def _(c):
